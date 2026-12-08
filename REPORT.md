@@ -75,7 +75,7 @@ The same broken meters explain why false alarms are uneven: pooled over all hour
 
 **Of the comparison**
 - Every chosen threshold is at the low edge of its grid.
-- The false-alarm limit is on the median building; 29–83 of the 200 test buildings exceed 1%, and the methods are not compared at equal false-alarm rates.
+- The false-alarm limit is on the median building; 29–83 of the 200 test buildings exceed 1%. Section 9 compares the methods at equal false-alarm rates.
 - One threshold is shared by all meters, although the model fits some meters much less well than others.
 - The model learns time of year from a single training year, and is trained on 2016 data that was not cleaned of its own faults.
 - The score counts faults caught; it doesn't measure how quickly a fault is caught or how many separate false alarms a person would have to review.
@@ -115,25 +115,51 @@ What carries over from the injected test, and what doesn't:
 - **The profile again gets most of the model's value** at a third of its false alarms (events caught −0.05 to −0.11 against the model).
 - On the 21 of our 200 test meters that LEAD labels, the picture is the same (rules 0.70, rules + model 0.86, rules precision 0.92).
 
-Caveats: LEAD's labels are one team's judgement, and unlabelled hours can still hold faults, which makes precision look worse than it is. The model here is trained on 2017 rather than 2016, the reverse of the main study. The methods are still not compared at equal false-alarm rates.
+Caveats: LEAD's labels are one team's judgement, and unlabelled hours can still hold faults, which makes precision look worse than it is. The model here is trained on 2017 rather than 2016, the reverse of the main study. Section 9 tunes on LEAD itself and compares the methods at equal false-alarm rates.
 
-## 9. Takeaway
-For a production data pipeline, rules should stay as the first line of defence: on real, hand-labelled anomalies they are the best single method, with by far the highest precision. A check against an expected value is worth adding for level and timing faults that rules cannot express, and a simple weekday-hour profile already captures most of that value. But its thresholds must be set on real data from the target buildings: tuned on injected faults, they flagged far too many normal hours in practice. Published "cleaned" datasets, and labelled ones, deserve their own quality check before anyone trusts them.
+## 9. Tuned on real labels, and compared at equal false alarms
+Two questions remained after section 8: do the methods do better when their thresholds are set on real labels, and does the combination still win when every method is allowed the same number of false alarms?
 
-## 10. Next steps
-Tune the model's thresholds on part of LEAD and test on the rest, compare methods at equal false-alarm rates, and add a ramp-shaped drift and a window-only time-shift test to the injected set.
+**Tuned on half of LEAD, tested on the other half** (`lead_tune.py`). Within each site, half the buildings were used for tuning and half for the test (102 and 96 buildings; seed fixed beforehand; test run once), with the same objective as before: the most events caught while the median tuning building has at most 1% of normal hours flagged. The grids were widened at the edges where the frozen settings had landed.
+
+| Real anomalies, 96 test buildings | Rules | Model | Profile | Rules + model | Rules + profile |
+|---|---|---|---|---|---|
+| Events caught, tuned on LEAD | 0.81 | 0.67 | 0.66 | **0.88** | 0.87 |
+| Events caught, frozen settings | 0.76 | 0.72 | 0.66 | 0.84 | 0.86 |
+| False alarms, median test building (tuned) | 0.80% | 1.49% | 1.24% | 1.27% | 1.48% |
+
+- **Tuning on real labels helps the rules most** (+0.04 to +0.08). The real faults call for a more sensitive spike rule (threshold 4 instead of 8) and a 4-hour stuck rule.
+- **The combination still adds +0.04 to +0.09** over rules alone. On whole new sites the gain is less certain: +0.05 to +0.09 in one direction, −0.004 to +0.03 in the other.
+- **False-alarm limits don't carry over to new buildings** for the model: tuned to 1%, it flags 1.49% on the test half.
+- The chosen spike threshold, 4, is again the lowest value in its grid.
+
+**Equal false alarms** (`equal_fa.py`). Each method was tuned at six limits, from 0.1% to 5% of normal hours on the median building, and every chosen setting was tested on held-out buildings: the 200 injected-fault test meters, and the 96 LEAD test buildings.
+
+![Share of faults caught against false alarms, per method](results/equal_fa.png)
+
+- **On injected faults, the combination wins at every false-alarm rate.** Rules alone stop at 0.68 however much they are allowed to flag; rules + model reach 0.77 at the same 0.5% (difference +0.07 to +0.10 at the 0.5% limit) and 0.82 at 1%.
+- **On real faults, it depends on how many false alarms are acceptable.** Up to about 0.5% of hours, rules alone are as good as either combination (0.81 at 0.54%, against 0.78 at 0.46% for rules + model and 0.80 at 0.36% for rules + profile; at the 0.25% limit the difference is −0.02 to +0.02). Beyond that the rules level off at about 0.82, and only the combinations keep rising: 0.88 at 1.3%, 0.90 at 2.9%, 0.94 at 6.5%.
+- **On real faults the profile is as good as the learned model** at every false-alarm rate (the two curves overlap). On injected faults the model is ahead above about 0.2%.
+
+So the injected test overstated the case for combining, because it rewarded catching faults the rules can't see at all. On real data, most anomalies are ones a well-tuned rule set catches, and an expected-value check pays off only for teams that can review more than about one flagged hour in a hundred.
+
+## 10. Takeaway
+For a production data pipeline, rules should stay as the first line of defence: on real, hand-labelled anomalies they are the best single method, with by far the highest precision, and at low false-alarm rates nothing beats them. Their thresholds are worth setting on real labels, which made them noticeably more sensitive. If the team can review more flags, about 1% of hours or more, adding a check against an expected value catches 5–10 percentage points more anomalies, and on real data a simple weekday-hour profile does that as well as a learned model. Thresholds must be set on real data from similar buildings, and checked on new sites. Published "cleaned" datasets, and labelled ones, deserve their own quality check before anyone trusts them.
+
+## 11. Next steps
+A ramp-shaped drift and a window-only time-shift test for the injected set; and the full LEAD1.0 release (1,000+ buildings), if it becomes available, to test across many more sites.
 
 ## Design choices and why
 | Choice | Why | What the review found |
 |---|---|---|
-| Inject faults with known positions | The published cleaned file is not an answer key | Necessary, and now checked against real labels (LEAD1.0): the pattern holds, the gain is smaller |
+| Inject faults with known positions | The published cleaned file is not an answer key | Necessary, but it overstated the case for combining: on real labels, at low false-alarm rates, rules alone are as good |
 | Five fault types, two each per meter | Covers shape, level and timing faults | Equal weights over a chosen menu; spikes too easy; drift only as a step |
 | Tune on 60 meters, freeze, test once on 200 | Prevents tuning on the test set | Sound; re-tuning with the stricter score chose nearly the same settings |
-| False-alarm limit on the median building | A pooled limit was impossible because of broken meters | Sound as a target, but methods differ in how many buildings break it |
+| False-alarm limit on the median building | A pooled limit was impossible because of broken meters | One limit hides the trade-off; curves at six limits (section 9) show it |
 | Score "new flags only" as well | Long faults can be caught by chance flags | Necessary; it changes rules-on-drift from 19% to 3% |
 | Gradient boosting with weather | Learns usage patterns without hand rules | A weekday-hour profile gets about three-quarters of its drift detection |
 | 24-hour window of signed errors | Catches level changes that single hours miss | Cannot see time shifts; the size-of-error version needs a fair test |
 | Paired bootstrap over buildings | Buildings are the independent units | Sound; fault draws are not resampled |
 
 ## Review notes (8 Dec 2026)
-A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8) followed the same day. The frozen settings and the main test result are unchanged.
+A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8), tuning on LEAD and the equal-false-alarm comparison (`lead_tune.py`, `equal_fa.py`, section 9) followed the same day. The frozen settings and the main test result are unchanged.

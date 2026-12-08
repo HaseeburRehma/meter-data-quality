@@ -20,6 +20,7 @@ Input:  data/lead/lead1.0-small.csv, BDG2 files.  Output: results/lead_scores.js
 """
 import json
 import os
+import pickle
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
@@ -43,13 +44,11 @@ def run_types(y, s, e):
     return "other"
 
 
-def main():
-    fz = json.load(open("results/frozen_params.json"))["params"]
-    ext = json.load(open("results/extension.json"))["methods"]
-    P = {"rules": (fz["rules"]["rules"], None), "model": (None, fz["model"]["model"]),
-         "rules+model": (fz["hybrid"]["rules"], fz["hybrid"]["model"]),
-         "profile": (None, ext["profile"]["detector"]), "rules+profile": (ext["rules+profile_abs_window"]["rules"],
-                                                                         ext["rules+profile_abs_window"]["detector"])}
+def prepare(cache="data/lead/prepared.pkl"):
+    """Per building: 2016 readings, labels, scored hours, label runs, and the model / profile scores
+    (fitted on 2017). Cached, because fitting takes a few minutes."""
+    if os.path.exists(cache):
+        return pickle.load(open(cache, "rb"))
     lead = pd.read_csv("data/lead/lead1.0-small.csv", parse_dates=["timestamp"])
     cl, site_of, w = mdq.load()
     raw = pd.read_csv("data/electricity_raw.csv", index_col=0, parse_dates=True)
@@ -60,7 +59,7 @@ def main():
     test_meters, tune_meters = set(json.load(open("results/frozen_params.json"))["test_meters"]), \
         set(json.load(open("results/frozen_params.json"))["tuning_meters"])
 
-    rows, events_all, skipped = [], [], []
+    out, skipped = [], []
     for kid, g in lead.groupby("building_id"):
         m = k2b[kid]
         y17c = cl.loc[idx17, m].to_numpy(float)
@@ -79,6 +78,31 @@ def main():
         z, zw = mdq.model_scores(y, model.predict(X.loc[idx16]), scale)
         pz = profile_scores(y17c, idx17, idx16, [y])[0]
         pzw, pza = windows(pz)  # signed window for profile, |z| window for rules + profile (as tuned)
+        lab = label & scored
+        d = np.diff(np.r_[0, lab.astype(int), 0])
+        starts, ends = np.where(d == 1)[0], np.where(d == -1)[0]
+        evs = [(s, e, run_types(y, s, e)) for s, e in zip(starts, ends)]
+        out.append(dict(meter=m, kaggle_id=int(kid), site=site_of[m],
+                        set="test" if m in test_meters else ("tuning" if m in tune_meters else "other"),
+                        y=y, sd=sd, z=z, zw=zw, pz=pz, pzw=pzw, pza=pza, lab=lab, scored=scored, evs=evs))
+        print("prepared", m, flush=True)
+    res = (out, skipped)
+    pickle.dump(res, open(cache, "wb"))
+    return res
+
+
+def main():
+    fz = json.load(open("results/frozen_params.json"))["params"]
+    ext = json.load(open("results/extension.json"))["methods"]
+    P = {"rules": (fz["rules"]["rules"], None), "model": (None, fz["model"]["model"]),
+         "rules+model": (fz["hybrid"]["rules"], fz["hybrid"]["model"]),
+         "profile": (None, ext["profile"]["detector"]), "rules+profile": (ext["rules+profile_abs_window"]["rules"],
+                                                                         ext["rules+profile_abs_window"]["detector"])}
+    data, skipped = prepare()
+    rows, events_all = [], []
+    for b in data:
+        m, y, sd, z, zw, pz, pzw, pza = b["meter"], b["y"], b["sd"], b["z"], b["zw"], b["pz"], b["pzw"], b["pza"]
+        lab, scored, evs = b["lab"], b["scored"], b["evs"]
         flags = {}
         for name, (rp, mp) in P.items():
             f = mdq.rule_flags(y, sd, rp) if rp else np.zeros(len(y), bool)
@@ -87,12 +111,7 @@ def main():
             if mp and "profile" in name:
                 f = f | mdq.model_flags(y, pz, pza if name == "rules+profile" else pzw, mp)
             flags[name] = f
-        # label runs inside scored hours
-        lab = label & scored
-        d = np.diff(np.r_[0, lab.astype(int), 0])
-        starts, ends = np.where(d == 1)[0], np.where(d == -1)[0]
-        evs = [(s, e, run_types(y, s, e)) for s, e in zip(starts, ends)]
-        row = {"meter": m, "kaggle_id": int(kid), "set": "test" if m in test_meters else ("tuning" if m in tune_meters else "other"),
+        row = {"meter": m, "kaggle_id": b["kaggle_id"], "set": b["set"],
                "scored_hours": int(scored.sum()), "labelled_hours": int(lab.sum()), "events": len(evs)}
         for name, f in flags.items():
             fs = f & scored

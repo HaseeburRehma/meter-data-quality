@@ -126,6 +126,21 @@ LEAD1.0 (Gulati & Arjunan, 2022; github.com/samy101/lead-dataset, `data/lead1.0-
 - The combined method's 12-hour stuck rule misses short real stuck runs (0.57 vs 0.99 for the 6-hour rule).
 - Full discussion: [REPORT.md](REPORT.md), section 8.
 
+### Tuned on LEAD, and compared at equal false alarms
+`lead_tune.py` tunes every method on half of each site's LEAD buildings (102) and tests once on the other half (96), with the same objective (median building at most 1% false alarms); it also tunes on one group of whole sites and tests on the other, both ways (`results/lead_tune.json`). `equal_fa.py` tunes each method at six false-alarm limits (0.1–5%) and tests every setting on held-out buildings, for both the injected faults and LEAD (`results/equal_fa.json`).
+
+| Real anomalies, 96 test buildings | Rules | Model | Rules + model |
+|---|---|---|---|
+| Events caught, tuned on LEAD | 0.81 | 0.67 | 0.88 |
+| Events caught, frozen settings | 0.76 | 0.72 | 0.84 |
+
+![Share of faults caught against false alarms](results/equal_fa.png)
+
+- On injected faults the combination wins at every false-alarm rate; rules alone stop at 0.68.
+- On real faults, up to about 0.5% false alarms rules alone are as good as either combination (at the 0.25% limit the difference is −0.02 to +0.02). Beyond that the rules level off near 0.82 and only the combinations keep rising (0.88 at 1.3%, 0.94 at 6.5%).
+- On real faults a weekday-hour profile is as good as the learned model at every rate.
+- So the injected test overstated the case for combining. Full discussion: [REPORT.md](REPORT.md), section 9.
+
 ## Real data, no injection
 The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 2016–2017):
 - 2.3% of hours flagged (105,939 of 4.54 million), in 228 of 260 meters.
@@ -137,7 +152,7 @@ The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 
 - **"Normal" data is not clean.** False alarms are measured on real 2017 data, which contains real faults (see above), so false-alarm rates are overstated for some meters.
 - **Tuning saw the fault lengths.** The combined method chose a 12-hour stuck rule, which equals the shortest injected stuck fault. Real stuck runs shorter than 12 hours would be missed.
 - **Grid edges.** Every rule setting chosen (zero run 1 h, stuck 6 h, spike 8) and the model's point threshold (5) are the lowest values in their grids; lower values might have done better.
-- **Uneven false alarms.** The budget is on the median building. 29 (rules), 83 (model) and 82 (both) of the 200 test buildings exceed 1%, and the methods are not compared at equal false-alarm rates: the extra background flags of the model also raise its chance hits (see the second scoring).
+- **Uneven false alarms.** The budget is on the median building. 29 (rules), 83 (model) and 82 (both) of the 200 test buildings exceed 1%. The model's extra background flags also raise its chance hits (see the second scoring); `equal_fa.py` compares the methods at equal false-alarm rates.
 - **Test-year information in meter selection.** Meters had to have 95% of 2017 hours present. Because the cleaned file turned real zero runs into gaps, this also dropped some meters with long real faults in 2017.
 - **One injection draw.** Each split has one random set of faults (2 per type per meter), only upward spikes, and 16 stuck and 16 shift events in the test set happened to change no value. The intervals resample buildings, not fault draws; repeating over several injection seeds would be the next check.
 - **Freeze evidence.** The settings were saved before the test run (file times 01:56 vs 02:02 on 8 Dec 2026) and `run.py test` now refuses to run if their checksum changed, but the repository's history starts after both, so the order itself rests on file times.
@@ -173,6 +188,8 @@ mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubu
 .venv/bin/python extension.py          # follow-up: profile baseline and |error| window, all re-tuned (several minutes)
 .venv/bin/python review_checks.py      # prevalence, spike sizes, raw zeros, near-dead screen
 .venv/bin/python lead_score.py         # frozen settings on LEAD1.0's hand-labelled anomalies (about 5 min)
+.venv/bin/python lead_tune.py          # tune on half of LEAD, test on the rest; and by site group (about 15 min)
+.venv/bin/python equal_fa.py           # every method at six false-alarm limits, injected and real faults (about 15 min)
 ```
 
 Licence: MIT for the code (see `LICENSE`). The BDG2 data keeps its own licence.

@@ -1,0 +1,600 @@
+{
+ "note": "Tune thresholds on part of LEAD1.0's real labels, test on the rest (added 8 Dec 2026).",
+ "objective": "max event recall, median-building false alarms <= 1%",
+ "split_by_building": {
+  "tuning_buildings": 102,
+  "test_buildings": 96,
+  "tuning_events": 3058,
+  "test_events": 2688,
+  "methods": {
+   "rules": {
+    "settings": {
+     "rules": {
+      "zero_min": 1,
+      "stuck_min": 4,
+      "spike_k": 4
+     },
+     "detector": null
+    },
+    "tuning_event_recall": 0.779,
+    "tuning_false_alarm_median_building": 0.0075,
+    "test": {
+     "event_recall": 0.814,
+     "event_recall_by_chance": 0.191,
+     "hour_recall": 0.713,
+     "precision": 0.232,
+     "f1": 0.35,
+     "false_alarm_median_building": 0.008,
+     "buildings_over_1pct_false_alarms": 47
+    },
+    "test_with_frozen_settings": {
+     "event_recall": 0.756,
+     "event_recall_by_chance": 0.115,
+     "hour_recall": 0.696,
+     "precision": 0.362,
+     "f1": 0.476,
+     "false_alarm_median_building": 0.0019,
+     "buildings_over_1pct_false_alarms": 24
+    }
+   },
+   "model": {
+    "settings": {
+     "rules": null,
+     "detector": {
+      "k_point": 5,
+      "k_window": 1000000000.0
+     }
+    },
+    "tuning_event_recall": 0.584,
+    "tuning_false_alarm_median_building": 0.0088,
+    "test": {
+     "event_recall": 0.671,
+     "event_recall_by_chance": 0.134,
+     "hour_recall": 0.288,
+     "precision": 0.058,
+     "f1": 0.097,
+     "false_alarm_median_building": 0.0149,
+     "buildings_over_1pct_false_alarms": 55
+    },
+    "test_with_frozen_settings": {
+     "event_recall": 0.718,
+     "event_recall_by_chance": 0.154,
+     "hour_recall": 0.348,
+     "precision": 0.06,
+     "f1": 0.103,
+     "false_alarm_median_building": 0.021,
+     "buildings_over_1pct_false_alarms": 63
+    }
+   },
+   "profile": {
+    "settings": {
+     "rules": null,
+     "detector": {
+      "k_point": 5,
+      "k_window": 4
+     }
+    },
+    "tuning_event_recall": 0.545,
+    "tuning_false_alarm_median_building": 0.0056,
+    "test": {
+     "event_recall": 0.664,
+     "event_recall_by_chance": 0.155,
+     "hour_recall": 0.369,
+     "precision": 0.054,
+     "f1": 0.095,
+     "false_alarm_median_building": 0.0124,
+     "buildings_over_1pct_false_alarms": 50
+    },
+    "test_with_frozen_settings": {
+     "event_recall": 0.664,
+     "event_recall_by_chance": 0.155,
+     "hour_recall": 0.369,
+     "precision": 0.054,
+     "f1": 0.095,
+     "false_alarm_median_building": 0.0124,
+     "buildings_over_1pct_false_alarms": 50
+    }
+   },
+   "rules+model": {
+    "settings": {
+     "rules": {
+      "zero_min": 1,
+      "stuck_min": 6,
+      "spike_k": 4
+     },
+     "detector": {
+      "k_point": 8,
+      "k_window": 6
+     }
+    },
+    "tuning_event_recall": 0.84,
+    "tuning_false_alarm_median_building": 0.0088,
+    "test": {
+     "event_recall": 0.88,
+     "event_recall_by_chance": 0.204,
+     "hour_recall": 0.762,
+     "precision": 0.126,
+     "f1": 0.217,
+     "false_alarm_median_building": 0.0127,
+     "buildings_over_1pct_false_alarms": 56
+    },
+    "test_with_frozen_settings": {
+     "event_recall": 0.843,
+     "event_recall_by_chance": 0.188,
+     "hour_recall": 0.731,
+     "precision": 0.117,
+     "f1": 0.202,
+     "false_alarm_median_building": 0.0198,
+     "buildings_over_1pct_false_alarms": 62
+    }
+   },
+   "rules+profile": {
+    "settings": {
+     "rules": {
+      "zero_min": 1,
+      "stuck_min": 6,
+      "spike_k": 4
+     },
+     "detector": {
+      "k_point": 6,
+      "k_window": 1000000000.0
+     }
+    },
+    "tuning_event_recall": 0.827,
+    "tuning_false_alarm_median_building": 0.0099,
+    "test": {
+     "event_recall": 0.868,
+     "event_recall_by_chance": 0.212,
+     "hour_recall": 0.755,
+     "precision": 0.114,
+     "f1": 0.198,
+     "false_alarm_median_building": 0.0148,
+     "buildings_over_1pct_false_alarms": 57
+    },
+    "test_with_frozen_settings": {
+     "event_recall": 0.86,
+     "event_recall_by_chance": 0.208,
+     "hour_recall": 0.77,
+     "precision": 0.107,
+     "f1": 0.187,
+     "false_alarm_median_building": 0.0199,
+     "buildings_over_1pct_false_alarms": 58
+    }
+   }
+  },
+  "test_event_recall_difference_ci95": {
+   "rules+model minus rules": [
+    0.043,
+    0.093
+   ],
+   "rules+profile minus rules": [
+    0.035,
+    0.074
+   ],
+   "model minus rules": [
+    -0.21,
+    -0.083
+   ],
+   "profile minus model": [
+    -0.046,
+    0.032
+   ],
+   "rules+model minus rules+profile": [
+    -0.003,
+    0.03
+   ],
+   "rules+model minus rules+model (frozen)": [
+    0.017,
+    0.058
+   ],
+   "rules minus rules (frozen)": [
+    0.041,
+    0.078
+   ]
+  }
+ },
+ "split_by_site": {
+  "group_A_sites": [
+   "Bull",
+   "Fox",
+   "Hog",
+   "Panther",
+   "Bear",
+   "Bobcat",
+   "Cockatoo"
+  ],
+  "group_B_sites": [
+   "Eagle",
+   "Lamb",
+   "Rat",
+   "Robin",
+   "Gator",
+   "Moose",
+   "Wolf"
+  ],
+  "tune_A_test_B": {
+   "tuning_buildings": 97,
+   "test_buildings": 101,
+   "tuning_events": 2876,
+   "test_events": 2870,
+   "methods": {
+    "rules": {
+     "settings": {
+      "rules": {
+       "zero_min": 1,
+       "stuck_min": 4,
+       "spike_k": 4
+      },
+      "detector": null
+     },
+     "tuning_event_recall": 0.688,
+     "tuning_false_alarm_median_building": 0.0076,
+     "test": {
+      "event_recall": 0.903,
+      "event_recall_by_chance": 0.225,
+      "hour_recall": 0.77,
+      "precision": 0.253,
+      "f1": 0.381,
+      "false_alarm_median_building": 0.0077,
+      "buildings_over_1pct_false_alarms": 44
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.864,
+      "event_recall_by_chance": 0.165,
+      "hour_recall": 0.758,
+      "precision": 0.34,
+      "f1": 0.47,
+      "false_alarm_median_building": 0.0022,
+      "buildings_over_1pct_false_alarms": 28
+     }
+    },
+    "model": {
+     "settings": {
+      "rules": null,
+      "detector": {
+       "k_point": 6,
+       "k_window": 6
+      }
+     },
+     "tuning_event_recall": 0.604,
+     "tuning_false_alarm_median_building": 0.0066,
+     "test": {
+      "event_recall": 0.579,
+      "event_recall_by_chance": 0.135,
+      "hour_recall": 0.214,
+      "precision": 0.057,
+      "f1": 0.09,
+      "false_alarm_median_building": 0.0054,
+      "buildings_over_1pct_false_alarms": 37
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.656,
+      "event_recall_by_chance": 0.164,
+      "hour_recall": 0.274,
+      "precision": 0.058,
+      "f1": 0.095,
+      "false_alarm_median_building": 0.0184,
+      "buildings_over_1pct_false_alarms": 61
+     }
+    },
+    "profile": {
+     "settings": {
+      "rules": null,
+      "detector": {
+       "k_point": 5,
+       "k_window": 1000000000.0
+      }
+     },
+     "tuning_event_recall": 0.549,
+     "tuning_false_alarm_median_building": 0.0084,
+     "test": {
+      "event_recall": 0.574,
+      "event_recall_by_chance": 0.124,
+      "hour_recall": 0.202,
+      "precision": 0.051,
+      "f1": 0.082,
+      "false_alarm_median_building": 0.0009,
+      "buildings_over_1pct_false_alarms": 34
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.578,
+      "event_recall_by_chance": 0.136,
+      "hour_recall": 0.245,
+      "precision": 0.054,
+      "f1": 0.088,
+      "false_alarm_median_building": 0.0045,
+      "buildings_over_1pct_false_alarms": 42
+     }
+    },
+    "rules+model": {
+     "settings": {
+      "rules": {
+       "zero_min": 1,
+       "stuck_min": 6,
+       "spike_k": 5
+      },
+      "detector": {
+       "k_point": 8,
+       "k_window": 6
+      }
+     },
+     "tuning_event_recall": 0.777,
+     "tuning_false_alarm_median_building": 0.0095,
+     "test": {
+      "event_recall": 0.915,
+      "event_recall_by_chance": 0.236,
+      "hour_recall": 0.798,
+      "precision": 0.143,
+      "f1": 0.243,
+      "false_alarm_median_building": 0.0098,
+      "buildings_over_1pct_false_alarms": 49
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.893,
+      "event_recall_by_chance": 0.229,
+      "hour_recall": 0.78,
+      "precision": 0.137,
+      "f1": 0.234,
+      "false_alarm_median_building": 0.0212,
+      "buildings_over_1pct_false_alarms": 65
+     }
+    },
+    "rules+profile": {
+     "settings": {
+      "rules": {
+       "zero_min": 1,
+       "stuck_min": 6,
+       "spike_k": 4
+      },
+      "detector": {
+       "k_point": 10,
+       "k_window": 6
+      }
+     },
+     "tuning_event_recall": 0.77,
+     "tuning_false_alarm_median_building": 0.0093,
+     "test": {
+      "event_recall": 0.914,
+      "event_recall_by_chance": 0.238,
+      "hour_recall": 0.79,
+      "precision": 0.14,
+      "f1": 0.238,
+      "false_alarm_median_building": 0.0109,
+      "buildings_over_1pct_false_alarms": 53
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.9,
+      "event_recall_by_chance": 0.235,
+      "hour_recall": 0.792,
+      "precision": 0.132,
+      "f1": 0.226,
+      "false_alarm_median_building": 0.0122,
+      "buildings_over_1pct_false_alarms": 53
+     }
+    }
+   },
+   "test_event_recall_difference_ci95": {
+    "rules+model minus rules": [
+     -0.004,
+     0.031
+    ],
+    "rules+profile minus rules": [
+     0.001,
+     0.024
+    ],
+    "model minus rules": [
+     -0.412,
+     -0.245
+    ],
+    "profile minus model": [
+     -0.048,
+     0.036
+    ],
+    "rules+model minus rules+profile": [
+     -0.011,
+     0.017
+    ],
+    "rules+model minus rules+model (frozen)": [
+     -0.008,
+     0.047
+    ],
+    "rules minus rules (frozen)": [
+     0.028,
+     0.054
+    ]
+   }
+  },
+  "tune_B_test_A": {
+   "tuning_buildings": 101,
+   "test_buildings": 97,
+   "tuning_events": 2870,
+   "test_events": 2876,
+   "methods": {
+    "rules": {
+     "settings": {
+      "rules": {
+       "zero_min": 1,
+       "stuck_min": 4,
+       "spike_k": 4
+      },
+      "detector": null
+     },
+     "tuning_event_recall": 0.903,
+     "tuning_false_alarm_median_building": 0.0077,
+     "test": {
+      "event_recall": 0.688,
+      "event_recall_by_chance": 0.164,
+      "hour_recall": 0.569,
+      "precision": 0.256,
+      "f1": 0.353,
+      "false_alarm_median_building": 0.0076,
+      "buildings_over_1pct_false_alarms": 48
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.611,
+      "event_recall_by_chance": 0.08,
+      "hour_recall": 0.547,
+      "precision": 0.582,
+      "f1": 0.564,
+      "false_alarm_median_building": 0.0009,
+      "buildings_over_1pct_false_alarms": 21
+     }
+    },
+    "model": {
+     "settings": {
+      "rules": null,
+      "detector": {
+       "k_point": 6,
+       "k_window": 6
+      }
+     },
+     "tuning_event_recall": 0.579,
+     "tuning_false_alarm_median_building": 0.0054,
+     "test": {
+      "event_recall": 0.604,
+      "event_recall_by_chance": 0.096,
+      "hour_recall": 0.332,
+      "precision": 0.141,
+      "f1": 0.198,
+      "false_alarm_median_building": 0.0066,
+      "buildings_over_1pct_false_alarms": 38
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.68,
+      "event_recall_by_chance": 0.131,
+      "hour_recall": 0.418,
+      "precision": 0.117,
+      "f1": 0.183,
+      "false_alarm_median_building": 0.0171,
+      "buildings_over_1pct_false_alarms": 61
+     }
+    },
+    "profile": {
+     "settings": {
+      "rules": null,
+      "detector": {
+       "k_point": 4,
+       "k_window": 4
+      }
+     },
+     "tuning_event_recall": 0.638,
+     "tuning_false_alarm_median_building": 0.0084,
+     "test": {
+      "event_recall": 0.666,
+      "event_recall_by_chance": 0.166,
+      "hour_recall": 0.47,
+      "precision": 0.091,
+      "f1": 0.152,
+      "false_alarm_median_building": 0.0241,
+      "buildings_over_1pct_false_alarms": 64
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.623,
+      "event_recall_by_chance": 0.129,
+      "hour_recall": 0.44,
+      "precision": 0.1,
+      "f1": 0.163,
+      "false_alarm_median_building": 0.013,
+      "buildings_over_1pct_false_alarms": 53
+     }
+    },
+    "rules+model": {
+     "settings": {
+      "rules": {
+       "zero_min": 1,
+       "stuck_min": 6,
+       "spike_k": 4
+      },
+      "detector": {
+       "k_point": 8,
+       "k_window": 1000000000.0
+      }
+     },
+     "tuning_event_recall": 0.921,
+     "tuning_false_alarm_median_building": 0.0089,
+     "test": {
+      "event_recall": 0.753,
+      "event_recall_by_chance": 0.147,
+      "hour_recall": 0.604,
+      "precision": 0.241,
+      "f1": 0.345,
+      "false_alarm_median_building": 0.0067,
+      "buildings_over_1pct_false_alarms": 43
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.739,
+      "event_recall_by_chance": 0.145,
+      "hour_recall": 0.541,
+      "precision": 0.17,
+      "f1": 0.259,
+      "false_alarm_median_building": 0.0157,
+      "buildings_over_1pct_false_alarms": 57
+     }
+    },
+    "rules+profile": {
+     "settings": {
+      "rules": {
+       "zero_min": 1,
+       "stuck_min": 4,
+       "spike_k": 4
+      },
+      "detector": {
+       "k_point": 8,
+       "k_window": 1000000000.0
+      }
+     },
+     "tuning_event_recall": 0.918,
+     "tuning_false_alarm_median_building": 0.0095,
+     "test": {
+      "event_recall": 0.748,
+      "event_recall_by_chance": 0.187,
+      "hour_recall": 0.608,
+      "precision": 0.191,
+      "f1": 0.291,
+      "false_alarm_median_building": 0.0183,
+      "buildings_over_1pct_false_alarms": 56
+     },
+     "test_with_frozen_settings": {
+      "event_recall": 0.78,
+      "event_recall_by_chance": 0.155,
+      "hour_recall": 0.657,
+      "precision": 0.17,
+      "f1": 0.27,
+      "false_alarm_median_building": 0.0178,
+      "buildings_over_1pct_false_alarms": 61
+     }
+    }
+   },
+   "test_event_recall_difference_ci95": {
+    "rules+model minus rules": [
+     0.046,
+     0.085
+    ],
+    "rules+profile minus rules": [
+     0.038,
+     0.085
+    ],
+    "model minus rules": [
+     -0.163,
+     -0.011
+    ],
+    "profile minus model": [
+     0.007,
+     0.111
+    ],
+    "rules+model minus rules+profile": [
+     -0.009,
+     0.021
+    ],
+    "rules+model minus rules+model (frozen)": [
+     -0.021,
+     0.05
+    ],
+    "rules minus rules (frozen)": [
+     0.056,
+     0.102
+    ]
+   }
+  }
+ }
+}
