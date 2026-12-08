@@ -1,0 +1,131 @@
+{
+ "note": "added after review; the frozen settings and the main test result are unchanged",
+ "any": {
+  "rules": {
+   "spike": 0.99,
+   "stuck": 1.0,
+   "zeros": 1.0,
+   "drift": 0.188,
+   "shift": 0.165,
+   "mean": 0.669
+  },
+  "model": {
+   "spike": 0.97,
+   "stuck": 0.343,
+   "zeros": 0.81,
+   "drift": 0.68,
+   "shift": 0.472,
+   "mean": 0.655
+  },
+  "hybrid": {
+   "spike": 1.0,
+   "stuck": 1.0,
+   "zeros": 1.0,
+   "drift": 0.703,
+   "shift": 0.52,
+   "mean": 0.845
+  }
+ },
+ "chance": {
+  "rules": {
+   "spike": 0.048,
+   "stuck": 0.077,
+   "zeros": 0.068,
+   "drift": 0.185,
+   "shift": 0.145,
+   "mean": 0.104
+  },
+  "model": {
+   "spike": 0.062,
+   "stuck": 0.138,
+   "zeros": 0.113,
+   "drift": 0.33,
+   "shift": 0.235,
+   "mean": 0.176
+  },
+  "hybrid": {
+   "spike": 0.077,
+   "stuck": 0.168,
+   "zeros": 0.14,
+   "drift": 0.395,
+   "shift": 0.292,
+   "mean": 0.214
+  }
+ },
+ "new": {
+  "rules": {
+   "spike": 0.945,
+   "stuck": 0.96,
+   "zeros": 0.955,
+   "drift": 0.03,
+   "shift": 0.122,
+   "mean": 0.602
+  },
+  "model": {
+   "spike": 0.922,
+   "stuck": 0.28,
+   "zeros": 0.757,
+   "drift": 0.632,
+   "shift": 0.417,
+   "mean": 0.602
+  },
+  "hybrid": {
+   "spike": 0.94,
+   "stuck": 0.96,
+   "zeros": 0.95,
+   "drift": 0.623,
+   "shift": 0.468,
+   "mean": 0.788
+  }
+ },
+ "ci_mean_recall_diff_any": {
+  "hybrid-rules": [
+   0.156,
+   0.196
+  ],
+  "hybrid-model": [
+   0.169,
+   0.209
+  ],
+  "model-rules": [
+   -0.047,
+   0.021
+  ]
+ },
+ "ci_mean_recall_diff_new": {
+  "hybrid-rules": [
+   0.167,
+   0.204
+  ],
+  "hybrid-model": [
+   0.167,
+   0.206
+  ],
+  "model-rules": [
+   -0.034,
+   0.032
+  ]
+ },
+ "false_alarms_per_building": {
+  "rules": {
+   "median": 0.0006,
+   "p90": 0.0326,
+   "buildings_over_1pct": 29,
+   "buildings_over_10pct": 17
+  },
+  "model": {
+   "median": 0.0063,
+   "p90": 0.1628,
+   "buildings_over_1pct": 83,
+   "buildings_over_10pct": 25
+  },
+  "hybrid": {
+   "median": 0.0071,
+   "p90": 0.1105,
+   "buildings_over_1pct": 82,
+   "buildings_over_10pct": 22
+  }
+ },
+ "spike_buildings_hybrid_better": 4,
+ "spike_buildings_rules_better": 0
+}

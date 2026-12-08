@@ -8,7 +8,7 @@ Energy forecasts, bills and building dashboards are only as good as the meter da
 ## 2. Data and a finding about it
 I used the Building Data Genome 2 (BDG2; Miller et al., *Scientific Data*, 2020): hourly electricity readings from university and public buildings, 2016–2017, with site weather.
 
-BDG2 publishes a "raw" and a "cleaned" version. Comparing them showed that the cleaning step did only one thing: it removed the 1,159,758 readings that were exactly zero. Spikes, frozen readings and dead meters were left in. So the cleaned file can't be used as an answer key (a single "value is zero" rule would score perfectly), and it is not as clean as its name suggests. I therefore **injected faults with known positions** into the 2017 data and scored each method against them.
+BDG2 publishes a "raw" and a "cleaned" version. Comparing them showed that the cleaning step did only one thing: it removed the 1,159,758 readings that were exactly zero; no other value differs. Spikes, frozen readings and dead meters were left in. So the cleaned file can't be used as an answer key (a single "value is zero" rule would score perfectly), and it is not as clean as its name suggests. I therefore **injected faults with known positions** into the 2017 data and scored each method against them.
 
 I kept meters with at least 95% of hours present in both years and weather data for their site, and screened out near-dead meters using 2016 only. That left 770 meters, split at random into 60 for tuning and 200 for the final test.
 
@@ -34,7 +34,9 @@ On the 200 test buildings:
 
 ![Share of faults caught per fault type](results/event_recall.png)
 
-The two approaches fail in opposite places. Rules catch every fault with a fixed shape and miss most faults that look normal but sit at the wrong level or time. The model is the reverse: a frozen reading near the expected level looks normal to it. Running both raises the mean share of faults caught from 0.67 to 0.84. Against rules alone, the gain on drift is +0.46 to +0.57 and on time shifts +0.30 to +0.41 (95% intervals from resampling buildings), while the median false-alarm rate stays under 1%.
+The two approaches fail in opposite places. Rules catch almost every fault with a fixed shape (partly by construction: the injected zeros are exactly 0 and the stuck values exactly constant) and miss most faults that look normal but sit at the wrong level or time. The model is the reverse: a frozen reading near the expected level looks normal to it. Running both raises the mean share of faults caught from 0.67 to 0.84 (+0.16 to +0.20, 95% interval from resampling buildings); rules and the model alone are tied. Against rules alone, the gain on drift is +0.46 to +0.57 and on time shifts +0.30 to +0.41, while the median false-alarm rate stays under 1%.
+
+**A correction found in review.** This score counts a fault as caught if any flag falls in its window, and long faults can be "caught" by flags that would have been there anyway. On the un-injected data that chance is 19% for the rules on drift. Counting only flags the fault itself caused (same frozen settings, rescored afterwards), the rules catch 3% of drifts, the model 63% and both 62%; the means become 0.60, 0.60 and 0.79. The conclusion holds and the contrast is sharper; I report both scores.
 
 Time shifts remain the weak point for every method: about half are caught, and only around 12% of shifted hours are flagged. A check that compares each day's profile with the previous days would be the natural next step.
 
@@ -49,8 +51,10 @@ The same broken meters explain why false alarms are uneven: pooled over all hour
 - The injected faults follow simple shapes; real faults are messier, so the numbers are a guide rather than a promise.
 - "Normal" data contains real faults, which overstates false alarms for some meters.
 - The combined method's stuck rule (12 hours) matches the shortest injected stuck fault, so tuning partly learned the injection design.
-- The model's chosen threshold is at the edge of the grid.
+- Every chosen threshold is at the low edge of its grid.
+- The false-alarm limit is on the median building; 29–83 of the 200 test buildings exceed 1%, and the methods are not compared at equal false-alarm rates.
+- Meters were selected partly on 2017 coverage, and each split has a single random draw of faults.
 - One dataset of mostly university and public buildings.
 
 ## 7. Takeaway
-For a production data pipeline, rules should stay as the first line of defence, because they are perfect and explainable on shape faults. A learned model is worth adding for level and timing faults that rules cannot express. And published "cleaned" datasets deserve their own quality check before anyone trusts them.
+For a production data pipeline, rules should stay as the first line of defence, because they are reliable and explainable on shape faults. A learned model is worth adding for level and timing faults that rules cannot express. And published "cleaned" datasets deserve their own quality check before anyone trusts them.

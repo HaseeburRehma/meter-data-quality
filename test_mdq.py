@@ -49,3 +49,27 @@ def test_model_trained_on_first_year_only_flags_a_drift():
     f = mdq.model_flags(y17, z, zw, dict(k_point=8, k_window=3))
     assert f[2000:2300].mean() > 0.8
     assert f[:1500].mean() < 0.02
+
+
+def test_event_hit_and_score_meter():
+    n = 500
+    ev = [mdq.Event("stuck", 100, 20), mdq.Event("spike", 300, 1)]
+    truth = np.zeros(n, bool)
+    truth[100:120] = True
+    truth[300] = True
+    flag = np.zeros(n, bool)
+    flag[99] = True    # one hour before the stuck event: inside the +-1 h tolerance
+    flag[400] = True   # a false alarm
+    assert mdq.event_hit(flag, ev[0]) and not mdq.event_hit(flag, ev[1])
+    r = mdq.score_meter(flag, truth, ev, np.zeros(n, bool), np.ones(n, bool))
+    assert (r["stuck_hits"], r["spike_hits"], r["tp"], r["fp"]) == (1, 0, 0, 2)
+    assert (r["stuck_hours"], r["stuck_hours_hit"], r["clean_flags"], r["clean_hours"]) == (20, 0, 0, n)
+
+
+def test_injected_values_differ_inside_truth():
+    rng = np.random.default_rng(5)
+    y = 10 + np.sin(np.arange(24 * 365) * 2 * np.pi / 24) * 3 + rng.normal(0, 0.3, 24 * 365)
+    yf, truth, events = mdq.inject(y, float(np.std(y)), rng)
+    for e in events:
+        if e.kind in ("spike", "zeros", "drift"):
+            assert (yf[e.start:e.start + e.length] != y[e.start:e.start + e.length]).all(), e

@@ -1,0 +1,77 @@
+{
+ "note": "one person's judgement from results/real_flags_sample.png (8 Dec 2026); subjective, not ground truth",
+ "cases": [
+  {
+   "meter": "Lamb_assembly_Librada",
+   "start": "2016-04-14 20:00:00",
+   "hours": 1,
+   "eye_judgement": "looks like a false alarm (recurring peak)"
+  },
+  {
+   "meter": "Peacock_lodging_Mathew",
+   "start": "2017-01-02 15:00:00",
+   "hours": 1,
+   "eye_judgement": "unclear"
+  },
+  {
+   "meter": "Fox_education_Theodore",
+   "start": "2017-12-22 20:00:00",
+   "hours": 1,
+   "eye_judgement": "looks real (sudden drop)"
+  },
+  {
+   "meter": "Fox_public_Rhonda",
+   "start": "2017-10-08 05:00:00",
+   "hours": 1,
+   "eye_judgement": "unclear"
+  },
+  {
+   "meter": "Rat_assembly_Jamie",
+   "start": "2017-04-15 20:00:00",
+   "hours": 1,
+   "eye_judgement": "looks like a false alarm (recurring peak)"
+  },
+  {
+   "meter": "Eagle_office_Randolph",
+   "start": "2016-03-11 02:00:00",
+   "hours": 1,
+   "eye_judgement": "unclear"
+  },
+  {
+   "meter": "Eagle_health_Lucinda",
+   "start": "2017-07-29 00:00:00",
+   "hours": 1,
+   "eye_judgement": "looks real"
+  },
+  {
+   "meter": "Eagle_office_Francis",
+   "start": "2016-07-19 15:00:00",
+   "hours": 1,
+   "eye_judgement": "probably real (meter also has multi-day flat stretches in 2016)"
+  },
+  {
+   "meter": "Lamb_industrial_Carla",
+   "start": "2017-11-14 14:00:00",
+   "hours": 1,
+   "eye_judgement": "looks like a false alarm (very variable load)"
+  },
+  {
+   "meter": "Fox_education_Yolande",
+   "start": "2017-04-08 12:00:00",
+   "hours": 1,
+   "eye_judgement": "unclear"
+  },
+  {
+   "meter": "Lamb_industrial_Carla",
+   "start": "2017-11-28 18:00:00",
+   "hours": 1,
+   "eye_judgement": "looks like a false alarm (very variable load)"
+  },
+  {
+   "meter": "Fox_lodging_Warren",
+   "start": "2017-01-02 01:00:00",
+   "hours": 1,
+   "eye_judgement": "unclear"
+  }
+ ]
+}

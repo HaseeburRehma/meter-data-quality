@@ -12,6 +12,7 @@ import pandas as pd
 
 import mdq
 
+FROZEN_SHA256 = "4483c3f6d0de00da1cacb3f794d4165ca0445cb5180d5f589103faa3fe5814a8"  # results/frozen_params.json
 BUDGET = 0.01  # on the median building, a method may flag at most 1% of normal (un-injected) hours
 RULE_GRID = [dict(zero_min=z, stuck_min=s, spike_k=k)
              for z, s, k in itertools.product([1, 3, 6], [6, 12, 24, 48], [8, 10, 15, 20, 30])]
@@ -144,7 +145,10 @@ def main():
                    "eligible": n_ok, "flat_excluded": len(mdq.select_meters.flat_excluded), "params": frozen}, open("results/frozen_params.json", "w"),
                   indent=1, default=float)
     elif sys.argv[1:] == ["test"]:
-        fz = json.load(open("results/frozen_params.json"))
+        import hashlib
+        raw = open("results/frozen_params.json", "rb").read()
+        assert hashlib.sha256(raw).hexdigest() == FROZEN_SHA256, "frozen settings changed since they were locked"
+        fz = json.loads(raw)
         assert fz["test_meters"] == test_m, "meter split changed since tuning"
         data = prepare(test_m, cl, site_of, w, seed=2)
         res, per = {}, {}

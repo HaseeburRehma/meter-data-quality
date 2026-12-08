@@ -1,0 +1,56 @@
+{
+ "raw_vs_cleaned": {
+  "cells": 27684432,
+  "zero_in_raw_nan_in_cleaned": 1159758,
+  "other_value_in_raw_nan_in_cleaned": 0,
+  "nan_in_raw_value_in_cleaned": 0,
+  "both_present_relative_difference_over_1e-9": 0,
+  "exact_zeros_left_in_cleaned": 0
+ },
+ "frozen_rules_on_cleaned_by_rule": {
+  "zero_runs": {
+   "hours": 0,
+   "meters": 0
+  },
+  "stuck_values": {
+   "hours": 100339,
+   "meters": 84
+  },
+  "spikes": {
+   "hours": 5600,
+   "meters": 223
+  }
+ },
+ "longest_stuck_runs": [
+  {
+   "meter": "Lamb_education_Princess",
+   "start": "2017-03-07 01:00:00",
+   "hours": 6383,
+   "median_value": 0.0005
+  },
+  {
+   "meter": "Lamb_assembly_Cesar",
+   "start": "2017-03-07 01:00:00",
+   "hours": 6383,
+   "median_value": 0.0007
+  },
+  {
+   "meter": "Lamb_office_Gerardo",
+   "start": "2017-03-07 01:00:00",
+   "hours": 6383,
+   "median_value": 0.0018
+  },
+  {
+   "meter": "Lamb_assembly_Ossie",
+   "start": "2017-03-07 01:00:00",
+   "hours": 5975,
+   "median_value": 0.0005
+  },
+  {
+   "meter": "Lamb_education_Hubert",
+   "start": "2017-05-10 01:00:00",
+   "hours": 5663,
+   "median_value": 0.0046
+  }
+ ]
+}
