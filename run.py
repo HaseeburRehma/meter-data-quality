@@ -128,6 +128,8 @@ def bootstrap_diff(a, b, col_hits, col_events, n=2000, seed=7):
 
 
 def main():
+    if sys.argv[1:] not in (["tune"], ["test"]):
+        raise SystemExit("usage: python run.py tune   (then)   python run.py test")
     t0 = time.time()
     cl, site_of, w = mdq.load()
     tune_m, test_m, n_ok = mdq.select_meters(cl, site_of, w)

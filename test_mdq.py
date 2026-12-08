@@ -73,3 +73,14 @@ def test_injected_values_differ_inside_truth():
     for e in events:
         if e.kind in ("spike", "zeros", "drift"):
             assert (yf[e.start:e.start + e.length] != y[e.start:e.start + e.length]).all(), e
+
+
+def test_rules_survive_odd_meters():
+    # found in the user test (TEST_SCENARIOS.md): none of these may crash
+    p = dict(zero_min=3, stuck_min=6, spike_k=4)
+    assert mdq.rule_flags(np.array([]), 1.0, p).size == 0
+    assert not mdq.rule_flags(np.full(200, np.nan), 1.0, p).any()  # all missing: nothing to flag
+    assert mdq.rule_flags(np.full(200, 7.0), 0.0, p).all()         # a constant meter is stuck
+    assert mdq.rule_flags(np.zeros(200), 0.0, p).all()             # all zeros
+    y = np.r_[np.full(100, 50.0), -np.ones(10), np.full(90, 50.0)]
+    assert mdq.rule_flags(y, 10.0, p)[100:110].all()               # negative readings

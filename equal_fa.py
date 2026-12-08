@@ -19,7 +19,6 @@ Output: results/equal_fa.json, results/equal_fa.png, results/equal_fa.svg
 import itertools
 import json
 import os
-import pickle
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import matplotlib
@@ -112,8 +111,8 @@ def per_meter_hits(data, ff, fc):
 def injected_part():
     fz = json.load(open("results/frozen_params.json"))
     cl, _, _ = mdq.load()
-    tune_d = pickle.load(open(f"data/prepared_seed1_{len(fz['tuning_meters'])}.pkl", "rb"))
-    test_d = pickle.load(open(f"data/prepared_seed2_{len(fz['test_meters'])}.pkl", "rb"))
+    tune_d = mdq.load_prepared(1, len(fz['tuning_meters']))
+    test_d = mdq.load_prepared(2, len(fz['test_meters']))
     add_scores(tune_d, cl)
     add_scores(test_d, cl)
     out, hn = {}, {}

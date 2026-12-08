@@ -9,7 +9,6 @@ no frozen result changes.
 Output: results/review_checks.json
 """
 import json
-import pickle
 
 import numpy as np
 import pandas as pd
@@ -19,7 +18,7 @@ import mdq
 
 def main():
     fz = json.load(open("results/frozen_params.json"))
-    test = pickle.load(open(f"data/prepared_seed2_{len(fz['test_meters'])}.pkl", "rb"))
+    test = mdq.load_prepared(2, len(fz['test_meters']))
     ext = json.load(open("results/extension.json"))["methods"]
     rp, mp = ext["rules"]["rules"], ext["model"]["detector"]
     out = {}

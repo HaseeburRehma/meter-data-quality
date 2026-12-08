@@ -178,7 +178,7 @@ curl -L -o data/weather.csv             $B/weather/weather.csv
 curl -L -o data/metadata.csv            $B/metadata/metadata.csv
 mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubusercontent.com/samy101/lead-dataset/main/data/lead1.0-small.zip && (cd data/lead && unzip lead1.0-small.zip)
 (cd data && shasum -a 256 -c SHA256SUMS)
-.venv/bin/python -m pytest -q          # 5 tests (about 10–30 s)
+.venv/bin/python -m pytest -q          # 6 tests (about 10–30 s)
 .venv/bin/python run.py tune           # picks and saves settings (tuning meters only; a few minutes)
 .venv/bin/python run.py test           # applies saved settings once to the test meters (about 6 min)
 .venv/bin/python make_report.py        # results/summary.md + chart
@@ -191,5 +191,7 @@ mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubu
 .venv/bin/python lead_tune.py          # tune on half of LEAD, test on the rest; and by site group (about 15 min)
 .venv/bin/python equal_fa.py           # every method at six false-alarm limits, injected and real faults (about 15 min)
 ```
+
+The scripts run from any folder. `TEST_SCENARIOS.md` records a full fresh-clone run (every result reproduced byte for byte), missing-data and wrong-argument cases, and odd meters.
 
 Licence: MIT for the code (see `LICENSE`). The BDG2 data keeps its own licence.

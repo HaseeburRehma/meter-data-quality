@@ -15,7 +15,6 @@ Output: results/extension.json
 """
 import itertools
 import json
-import pickle
 
 import numpy as np
 import pandas as pd
@@ -117,8 +116,8 @@ def apply(data, rules_on, kind, rp, mp):
 def main():
     fz = json.load(open("results/frozen_params.json"))
     cl, _, _ = mdq.load()
-    tune_d = pickle.load(open(f"data/prepared_seed1_{len(fz['tuning_meters'])}.pkl", "rb"))
-    test_d = pickle.load(open(f"data/prepared_seed2_{len(fz['test_meters'])}.pkl", "rb"))
+    tune_d = mdq.load_prepared(1, len(fz['tuning_meters']))
+    test_d = mdq.load_prepared(2, len(fz['test_meters']))
     assert [d["meter"] for d in tune_d] == fz["tuning_meters"] and [d["meter"] for d in test_d] == fz["test_meters"]
     add_scores(tune_d, cl)
     add_scores(test_d, cl)

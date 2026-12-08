@@ -11,7 +11,6 @@ Input:  results/frozen_params.json, data/prepared_seed2_200.pkl (written by `run
 Output: results/rescore.json
 """
 import json
-import pickle
 
 import numpy as np
 
@@ -19,7 +18,7 @@ import mdq
 from run import flags_for
 
 fz = json.load(open("results/frozen_params.json"))
-data = pickle.load(open(f"data/prepared_seed2_{len(fz['test_meters'])}.pkl", "rb"))
+data = mdq.load_prepared(2, len(fz['test_meters']))
 assert [d["meter"] for d in data] == fz["test_meters"], "cache does not match the frozen test meters"
 METHODS = ["rules", "model", "hybrid"]
 

@@ -3,6 +3,8 @@
 Data: Building Data Genome 2 (BDG2), hourly electricity meters, 2016-2017.
 Faults are injected into 2017 so the truth is known; models learn from 2016 only.
 """
+import os
+import pickle
 from dataclasses import dataclass
 
 import numpy as np
@@ -11,15 +13,29 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 
 FAULT_TYPES = ["spike", "stuck", "zeros", "drift", "shift"]
 TRAIN_YEAR, TEST_YEAR = "2016", "2017"
+# Every script imports this module; its data/ and results/ paths are relative to the project folder,
+# so the scripts work from any folder.
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
 # ---------------------------------------------------------------- data
 def load(data_dir="data"):
+    for f in ["electricity_cleaned.csv", "metadata.csv", "weather.csv"]:
+        if not os.path.exists(f"{data_dir}/{f}"):
+            raise SystemExit(f"{data_dir}/{f} not found: download the BDG2 files first (README, How to run).")
     cl = pd.read_csv(f"{data_dir}/electricity_cleaned.csv", index_col=0, parse_dates=True)
     meta = pd.read_csv(f"{data_dir}/metadata.csv", usecols=["building_id", "site_id"])
     w = pd.read_csv(f"{data_dir}/weather.csv", parse_dates=["timestamp"])
     w = w[["timestamp", "site_id", "airTemperature", "dewTemperature"]]
     return cl, meta.set_index("building_id")["site_id"], w
+
+
+def load_prepared(seed, n):
+    """The prepared meters cached by `run.py tune` (seed 1) and `run.py test` (seed 2)."""
+    path = f"data/prepared_seed{seed}_{n}.pkl"
+    if not os.path.exists(path):
+        raise SystemExit(f"{path} is missing: run `run.py tune` and `run.py test` first (README, How to run).")
+    return pickle.load(open(path, "rb"))
 
 
 def site_weather(w, site, index):

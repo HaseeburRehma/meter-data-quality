@@ -49,6 +49,8 @@ def prepare(cache="data/lead/prepared.pkl"):
     (fitted on 2017). Cached, because fitting takes a few minutes."""
     if os.path.exists(cache):
         return pickle.load(open(cache, "rb"))
+    if not os.path.exists("data/lead/lead1.0-small.csv"):
+        raise SystemExit("data/lead/lead1.0-small.csv not found: download and unzip LEAD1.0 first (README, How to run).")
     lead = pd.read_csv("data/lead/lead1.0-small.csv", parse_dates=["timestamp"])
     cl, site_of, w = mdq.load()
     raw = pd.read_csv("data/electricity_raw.csv", index_col=0, parse_dates=True)
