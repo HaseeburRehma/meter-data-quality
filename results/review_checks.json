@@ -1,0 +1,10 @@
+{
+ "faulty_hour_share_test": 0.116,
+ "spike_size_over_rule_threshold_median": 5.2,
+ "spike_size_over_model_threshold_median": 2.5,
+ "test_meters_with_zeros_in_raw": 112,
+ "test_meters_with_over_1pct_zeros_in_raw": 14,
+ "near_dead_excluded_meters": 213,
+ "near_dead_rules_flag_share_2017_median": 0.036,
+ "near_dead_meters_over_1pct_flagged": 151
+}

@@ -1,0 +1,154 @@
+{
+ "note": "Follow-up experiment added after the second review (8 Dec 2026). The main frozen result is not changed.",
+ "methods": {
+  "rules": {
+   "rules": {
+    "zero_min": 1,
+    "stuck_min": 6,
+    "spike_k": 8
+   },
+   "detector": null,
+   "tuning_mean_recall": 0.612,
+   "test_mean_recall": 0.602,
+   "test_false_alarm_median_building": 0.0006,
+   "test_recall": {
+    "spike": 0.945,
+    "stuck": 0.96,
+    "zeros": 0.955,
+    "drift": 0.03,
+    "shift": 0.122
+   }
+  },
+  "model": {
+   "rules": null,
+   "detector": {
+    "k_point": 5,
+    "k_window": 4
+   },
+   "tuning_mean_recall": 0.617,
+   "test_mean_recall": 0.602,
+   "test_false_alarm_median_building": 0.0063,
+   "test_recall": {
+    "spike": 0.922,
+    "stuck": 0.28,
+    "zeros": 0.757,
+    "drift": 0.632,
+    "shift": 0.417
+   }
+  },
+  "model_abs_window": {
+   "rules": null,
+   "detector": {
+    "k_point": 5,
+    "k_window": 4
+   },
+   "tuning_mean_recall": 0.618,
+   "test_mean_recall": 0.603,
+   "test_false_alarm_median_building": 0.0066,
+   "test_recall": {
+    "spike": 0.922,
+    "stuck": 0.28,
+    "zeros": 0.76,
+    "drift": 0.632,
+    "shift": 0.417
+   }
+  },
+  "profile": {
+   "rules": null,
+   "detector": {
+    "k_point": 5,
+    "k_window": 4
+   },
+   "tuning_mean_recall": 0.545,
+   "test_mean_recall": 0.496,
+   "test_false_alarm_median_building": 0.0017,
+   "test_recall": {
+    "spike": 0.835,
+    "stuck": 0.23,
+    "zeros": 0.64,
+    "drift": 0.47,
+    "shift": 0.305
+   }
+  },
+  "profile_abs_window": {
+   "rules": null,
+   "detector": {
+    "k_point": 5,
+    "k_window": 4
+   },
+   "tuning_mean_recall": 0.547,
+   "test_mean_recall": 0.496,
+   "test_false_alarm_median_building": 0.0017,
+   "test_recall": {
+    "spike": 0.835,
+    "stuck": 0.23,
+    "zeros": 0.64,
+    "drift": 0.47,
+    "shift": 0.305
+   }
+  },
+  "rules+model": {
+   "rules": {
+    "zero_min": 1,
+    "stuck_min": 6,
+    "spike_k": 8
+   },
+   "detector": {
+    "k_point": 5,
+    "k_window": 6
+   },
+   "tuning_mean_recall": 0.807,
+   "test_mean_recall": 0.788,
+   "test_false_alarm_median_building": 0.0071,
+   "test_recall": {
+    "spike": 0.94,
+    "stuck": 0.96,
+    "zeros": 0.95,
+    "drift": 0.623,
+    "shift": 0.47
+   }
+  },
+  "rules+model_abs_window": {
+   "rules": {
+    "zero_min": 1,
+    "stuck_min": 6,
+    "spike_k": 8
+   },
+   "detector": {
+    "k_point": 5,
+    "k_window": 6
+   },
+   "tuning_mean_recall": 0.807,
+   "test_mean_recall": 0.789,
+   "test_false_alarm_median_building": 0.0071,
+   "test_recall": {
+    "spike": 0.94,
+    "stuck": 0.96,
+    "zeros": 0.95,
+    "drift": 0.623,
+    "shift": 0.472
+   }
+  },
+  "rules+profile_abs_window": {
+   "rules": {
+    "zero_min": 1,
+    "stuck_min": 6,
+    "spike_k": 8
+   },
+   "detector": {
+    "k_point": 5,
+    "k_window": 6
+   },
+   "tuning_mean_recall": 0.77,
+   "test_mean_recall": 0.731,
+   "test_false_alarm_median_building": 0.0047,
+   "test_recall": {
+    "spike": 0.922,
+    "stuck": 0.953,
+    "zeros": 0.94,
+    "drift": 0.468,
+    "shift": 0.372
+   }
+  }
+ }
+}

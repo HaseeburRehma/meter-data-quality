@@ -2,7 +2,7 @@
 
 Hand-written data-quality rules, a learned weather-and-calendar model, and the two combined are compared on hourly electricity meters from the Building Data Genome 2 (BDG2). Each method has to find faulty readings without raising too many false alarms.
 
-**Status:** done (first version, 8 Dec 2026). The code was written with an AI coding assistant (Claude); see "How this was built".
+**Status:** done (8 Dec 2026, revised the same day after a second review; written report: [REPORT.md](REPORT.md)). The code was written with an AI coding assistant (Claude); see "How this was built".
 
 ## Question
 Production data pipelines need checks that catch broken meter readings before they reach forecasts, bills or dashboards. Rules are cheap and explainable, while learned models can see faults that break the usual pattern. **Which faults does each one catch, and does combining them pay off?**
@@ -87,6 +87,31 @@ The conclusion holds, and the contrast is sharper: the rules catch almost no dri
 
 **False alarms are uneven.** Pooled over all hours, the normal 2017 data has 4.7% (rules), 5.3% (model) and 6.4% (both) of hours flagged, far above the median building. The cause is a small set of meters that really are broken in 2017: 17 of the 200 test meters have more than 10% of hours flagged by the rules, led by meters at the "Lamb" site that sit at almost exactly zero for most of the year. Those "false alarms" are largely true faults the evaluation can't count as such.
 
+## Follow-up experiment and review checks (8 Dec 2026)
+Added after a second review; the frozen settings and the test result above are unchanged. Full write-up: [REPORT.md](REPORT.md), sections 5 and 7.
+
+`extension.py` re-tunes every method on the 60 tuning meters with the stricter score (new flags only), under the same limit, then runs once on the 200 test meters (`results/extension.json`):
+
+| New flags only | Spikes | Stuck | Zeros | Drift | Shifts | Mean | False alarms, median building |
+|---|---|---|---|---|---|---|---|
+| Rules | 0.95 | 0.96 | 0.96 | 0.03 | 0.12 | 0.60 | 0.06% |
+| Learned model | 0.92 | 0.28 | 0.76 | 0.63 | 0.42 | 0.60 | 0.63% |
+| Weekday × hour profile (2016, no ML) | 0.84 | 0.23 | 0.64 | 0.47 | 0.31 | 0.50 | 0.17% |
+| Rules + learned model | 0.94 | 0.96 | 0.95 | 0.62 | 0.47 | 0.79 | 0.71% |
+| Rules + profile | 0.92 | 0.95 | 0.94 | 0.47 | 0.37 | 0.73 | 0.47% |
+
+- Re-tuning picked the frozen settings again for rules and model (rules + model: stuck rule 6 h instead of 12 h, same mean).
+- A plain weekday-hour profile catches about three-quarters of the drift the learned model catches. Most of the value comes from having an expected value at all.
+- Averaging the size of the errors over 24 hours instead of the signed errors (to see time shifts) made no difference (0.603 vs 0.602), because tuning set the window threshold high. This needs a setup where the window check works alone.
+
+`review_checks.py` (`results/review_checks.json`):
+- Faulty hours are 11.6% of the test data, far more than in real pipelines, so precision would be lower in practice.
+- The median injected spike is 5.2× the rules' threshold and 2.5× the model's: spikes are easy.
+- 112 of the 200 test meters have exact zeros in the raw file (14 in more than 1% of hours), so not every zero is a fault.
+- The near-dead screen removed 213 meters; on their 2017 data the frozen rules flag a median of 3.6% of hours, and 151 exceed 1%. The test set is easier than the full population.
+
+**Next step:** 259 of the 260 meters map to the hand-labelled LEAD1.0 anomaly dataset through `building_id_kaggle`. Scoring on those real labels (needs a download) would replace the injected faults.
+
 ## Real data, no injection
 The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 2016–2017):
 - 2.3% of hours flagged (105,939 of 4.54 million), in 228 of 260 meters.
@@ -130,6 +155,8 @@ curl -L -o data/metadata.csv            $B/metadata/metadata.csv
 .venv/bin/python real_check.py         # rules on the published cleaned data
 .venv/bin/python rescore.py            # second scoring (new flags only), paired intervals, false alarms per building
 .venv/bin/python data_checks.py        # raw vs cleaned, per-rule split on the cleaned data
+.venv/bin/python extension.py          # follow-up: profile baseline and |error| window, all re-tuned (several minutes)
+.venv/bin/python review_checks.py      # prevalence, spike sizes, raw zeros, near-dead screen
 ```
 
 Licence: MIT for the code (see `LICENSE`). The BDG2 data keeps its own licence.
