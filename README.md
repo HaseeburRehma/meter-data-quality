@@ -11,6 +11,7 @@ Production data pipelines need checks that catch broken meter readings before th
 - **BDG2** (github.com/buds-lab/building-data-genome-project-2): hourly electricity for 1,578 meters, 2016–2017. The `raw` and `cleaned` files were downloaded on 8 Dec 2026; checksums are in `data/SHA256SUMS`, and the data itself is not in this repo.
   - Cite: Miller et al., *Scientific Data* 7, 368 (2020). Licence: Creative Commons Attribution-ShareAlike 4.0 (the repository's LICENSE file). The figures and per-meter CSVs in `results/` are derived from BDG2 and are shared under the same licence.
 - **Weather:** BDG2's site weather file (air and dew-point temperature).
+- **Real labels:** LEAD1.0, Gulati, M. & Arjunan, P. (2022), *LEAD1.0: A Large-scale Annotated Dataset for Energy Anomaly Detection in Commercial Buildings*, ACM e-Energy '22. Its repository states no licence, so the data is not included here; `results/lead_per_building.csv` holds only counts per building.
 - **What BDG2's "cleaned" file changed:** compared with `raw`, it only removed the 1,159,758 readings that were exactly zero; no other cell differs (`data_checks.py`). Spikes and stuck values were left in, so the raw-vs-cleaned difference can't serve as a fair answer key (a "value == 0" rule would score perfectly). **Faults were therefore injected, so the truth is known.**
 
 ## Method
@@ -110,7 +111,20 @@ Added after a second review; the frozen settings and the test result above are u
 - 112 of the 200 test meters have exact zeros in the raw file (14 in more than 1% of hours), so not every zero is a fault.
 - The near-dead screen removed 213 meters; on their 2017 data the frozen rules flag a median of 3.6% of hours, and 151 exceed 1%. The test set is easier than the full population.
 
-**Next step:** 259 of the 260 meters map to the hand-labelled LEAD1.0 anomaly dataset through `building_id_kaggle`. Scoring on those real labels (needs a download) would replace the injected faults.
+## Real, hand-labelled anomalies: LEAD1.0 (8 Dec 2026)
+LEAD1.0 (Gulati & Arjunan, 2022; github.com/samy101/lead-dataset, `data/lead1.0-small.zip`, downloaded 8 Dec 2026) labels every hour of 2016 in 200 ASHRAE buildings; all are BDG2 meters. `lead_score.py` runs the **frozen settings, nothing tuned on LEAD**, on the 198 with enough data (5,746 labelled events). The model and profile are fitted on 2017 and predict 2016. LEAD's reading column blanks unlabelled zeros and holds 1.0 (the label value) in 7,217 labelled zero hours, so BDG2's raw readings are scored against LEAD's labels, on hours LEAD's annotators saw. Output: `results/lead_scores.json`, `results/lead_per_building.csv`.
+
+| Real anomalies, 198 buildings | Rules | Model | Profile | Rules + model | Rules + profile |
+|---|---|---|---|---|---|
+| Events caught | 0.74 | 0.67 | 0.59 | 0.82 | 0.84 |
+| By chance (flags moved one week) | 0.12 | 0.15 | 0.13 | 0.19 | 0.20 |
+| Precision | 0.39 | 0.08 | 0.07 | 0.15 | 0.14 |
+| False alarms, median building | 0.16% | 1.75% | 0.53% | 1.77% | 1.64% |
+
+- The pattern of the injected test holds: rules catch flat and zero runs, and on longer anomalies that are neither, rules + model catch 0.76 against 0.57 (rules) and 0.59 (model). Combining adds +0.05 to +0.11 events caught over rules alone.
+- But the gain is smaller and costs more: the model's thresholds flag 1.75% of normal hours on the median real building (tuned for 1%), and precision drops from 0.39 to 0.15. On real labels the rules are the best single method.
+- The combined method's 12-hour stuck rule misses short real stuck runs (0.57 vs 0.99 for the 6-hour rule).
+- Full discussion: [REPORT.md](REPORT.md), section 8.
 
 ## Real data, no injection
 The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 2016–2017):
@@ -147,6 +161,7 @@ curl -L -o data/electricity_cleaned.csv $B/meters/cleaned/electricity_cleaned.cs
 curl -L -o data/electricity_raw.csv     $B/meters/raw/electricity.csv
 curl -L -o data/weather.csv             $B/weather/weather.csv
 curl -L -o data/metadata.csv            $B/metadata/metadata.csv
+mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubusercontent.com/samy101/lead-dataset/main/data/lead1.0-small.zip && (cd data/lead && unzip lead1.0-small.zip)
 (cd data && shasum -a 256 -c SHA256SUMS)
 .venv/bin/python -m pytest -q          # 5 tests (about 10–30 s)
 .venv/bin/python run.py tune           # picks and saves settings (tuning meters only; a few minutes)
@@ -157,6 +172,7 @@ curl -L -o data/metadata.csv            $B/metadata/metadata.csv
 .venv/bin/python data_checks.py        # raw vs cleaned, per-rule split on the cleaned data
 .venv/bin/python extension.py          # follow-up: profile baseline and |error| window, all re-tuned (several minutes)
 .venv/bin/python review_checks.py      # prevalence, spike sizes, raw zeros, near-dead screen
+.venv/bin/python lead_score.py         # frozen settings on LEAD1.0's hand-labelled anomalies (about 5 min)
 ```
 
 Licence: MIT for the code (see `LICENSE`). The BDG2 data keeps its own licence.

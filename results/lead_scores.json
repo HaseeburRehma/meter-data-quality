@@ -1,0 +1,200 @@
+{
+ "note": "Score the frozen methods on REAL, hand-labelled anomalies: LEAD1.0 (added 8 Dec 2026).",
+ "skipped_buildings": 2,
+ "all": {
+  "buildings": 198,
+  "scored_hours": 1628268,
+  "labelled_hours": 37038,
+  "events": 5746,
+  "rules": {
+   "event_recall": 0.737,
+   "event_recall_by_chance": 0.122,
+   "hour_recall": 0.676,
+   "precision": 0.391,
+   "f1": 0.496,
+   "false_alarm_median_building": 0.0016,
+   "buildings_over_1pct_false_alarms": 49,
+   "event_recall_by_type": {
+    "other": 0.574,
+    "single hour": 0.762,
+    "stuck": 0.995,
+    "zeros": 1.0
+   }
+  },
+  "model": {
+   "event_recall": 0.668,
+   "event_recall_by_chance": 0.147,
+   "hour_recall": 0.33,
+   "precision": 0.077,
+   "f1": 0.124,
+   "false_alarm_median_building": 0.0175,
+   "buildings_over_1pct_false_alarms": 122,
+   "event_recall_by_type": {
+    "other": 0.591,
+    "single hour": 0.781,
+    "stuck": 0.252,
+    "zeros": 0.907
+   }
+  },
+  "profile": {
+   "event_recall": 0.591,
+   "event_recall_by_chance": 0.129,
+   "hour_recall": 0.292,
+   "precision": 0.067,
+   "f1": 0.108,
+   "false_alarm_median_building": 0.0053,
+   "buildings_over_1pct_false_alarms": 90,
+   "event_recall_by_type": {
+    "other": 0.502,
+    "single hour": 0.709,
+    "stuck": 0.152,
+    "zeros": 0.897
+   }
+  },
+  "rules+model": {
+   "event_recall": 0.816,
+   "event_recall_by_chance": 0.187,
+   "hour_recall": 0.687,
+   "precision": 0.146,
+   "f1": 0.241,
+   "false_alarm_median_building": 0.0177,
+   "buildings_over_1pct_false_alarms": 122,
+   "event_recall_by_type": {
+    "other": 0.762,
+    "single hour": 0.882,
+    "stuck": 0.573,
+    "zeros": 1.0
+   }
+  },
+  "rules+profile": {
+   "event_recall": 0.84,
+   "event_recall_by_chance": 0.195,
+   "hour_recall": 0.74,
+   "precision": 0.143,
+   "f1": 0.239,
+   "false_alarm_median_building": 0.0164,
+   "buildings_over_1pct_false_alarms": 114,
+   "event_recall_by_type": {
+    "other": 0.719,
+    "single hour": 0.871,
+    "stuck": 0.995,
+    "zeros": 1.0
+   }
+  },
+  "events_by_type": {
+   "single hour": 2739,
+   "other": 2005,
+   "stuck": 604,
+   "zeros": 398
+  }
+ },
+ "event_recall_difference_ci95": {
+  "rules+model minus rules": [
+   0.046,
+   0.112
+  ],
+  "rules+model minus model": [
+   0.108,
+   0.189
+  ],
+  "model minus rules": [
+   -0.127,
+   -0.012
+  ],
+  "profile minus model": [
+   -0.11,
+   -0.045
+  ],
+  "rules+profile minus rules+model": [
+   -0.003,
+   0.05
+  ]
+ },
+ "our_test_meters_only": {
+  "buildings": 21,
+  "scored_hours": 182650,
+  "labelled_hours": 3600,
+  "events": 550,
+  "rules": {
+   "event_recall": 0.704,
+   "event_recall_by_chance": 0.069,
+   "hour_recall": 0.682,
+   "precision": 0.923,
+   "f1": 0.784,
+   "false_alarm_median_building": 0.0004,
+   "buildings_over_1pct_false_alarms": 1,
+   "event_recall_by_type": {
+    "other": 0.524,
+    "single hour": 0.76,
+    "stuck": 1.0,
+    "zeros": 1.0
+   }
+  },
+  "model": {
+   "event_recall": 0.693,
+   "event_recall_by_chance": 0.176,
+   "hour_recall": 0.296,
+   "precision": 0.039,
+   "f1": 0.07,
+   "false_alarm_median_building": 0.0216,
+   "buildings_over_1pct_false_alarms": 15,
+   "event_recall_by_type": {
+    "other": 0.631,
+    "single hour": 0.797,
+    "stuck": 0.191,
+    "zeros": 1.0
+   }
+  },
+  "profile": {
+   "event_recall": 0.576,
+   "event_recall_by_chance": 0.14,
+   "hour_recall": 0.266,
+   "precision": 0.041,
+   "f1": 0.071,
+   "false_alarm_median_building": 0.0191,
+   "buildings_over_1pct_false_alarms": 11,
+   "event_recall_by_type": {
+    "other": 0.515,
+    "single hour": 0.672,
+    "stuck": 0.064,
+    "zeros": 1.0
+   }
+  },
+  "rules+model": {
+   "event_recall": 0.856,
+   "event_recall_by_chance": 0.191,
+   "hour_recall": 0.751,
+   "precision": 0.107,
+   "f1": 0.187,
+   "false_alarm_median_building": 0.0171,
+   "buildings_over_1pct_false_alarms": 14,
+   "event_recall_by_type": {
+    "other": 0.767,
+    "single hour": 0.911,
+    "stuck": 0.851,
+    "zeros": 1.0
+   }
+  },
+  "rules+profile": {
+   "event_recall": 0.84,
+   "event_recall_by_chance": 0.176,
+   "hour_recall": 0.766,
+   "precision": 0.116,
+   "f1": 0.201,
+   "false_alarm_median_building": 0.0175,
+   "buildings_over_1pct_false_alarms": 11,
+   "event_recall_by_type": {
+    "other": 0.728,
+    "single hour": 0.882,
+    "stuck": 1.0,
+    "zeros": 1.0
+   }
+  },
+  "events_by_type": {
+   "single hour": 271,
+   "other": 206,
+   "stuck": 47,
+   "zeros": 26
+  }
+ }
+}

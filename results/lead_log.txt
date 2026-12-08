@@ -1,0 +1,398 @@
+Panther_education_Misty 35 {'rules': 21, 'model': 25, 'profile': 0, 'rules+model': 25, 'rules+profile': 21}
+Panther_office_Shauna 17 {'rules': 3, 'model': 3, 'profile': 3, 'rules+model': 3, 'rules+profile': 4}
+Panther_office_Kristen 61 {'rules': 0, 'model': 16, 'profile': 11, 'rules+model': 13, 'rules+profile': 7}
+Panther_office_Christian 10 {'rules': 2, 'model': 0, 'profile': 0, 'rules+model': 2, 'rules+profile': 2}
+Panther_parking_Jody 26 {'rules': 9, 'model': 12, 'profile': 22, 'rules+model': 16, 'rules+profile': 23}
+Panther_office_Lauretta 18 {'rules': 9, 'model': 9, 'profile': 4, 'rules+model': 10, 'rules+profile': 9}
+Panther_office_Brent 16 {'rules': 2, 'model': 0, 'profile': 0, 'rules+model': 2, 'rules+profile': 2}
+Panther_education_Emily 16 {'rules': 2, 'model': 11, 'profile': 16, 'rules+model': 11, 'rules+profile': 16}
+Robin_education_Lashandra 22 {'rules': 18, 'model': 8, 'profile': 8, 'rules+model': 17, 'rules+profile': 18}
+Robin_education_Megan 19 {'rules': 17, 'model': 4, 'profile': 6, 'rules+model': 18, 'rules+profile': 18}
+Robin_education_Derrick 10 {'rules': 10, 'model': 8, 'profile': 7, 'rules+model': 10, 'rules+profile': 10}
+Robin_education_Karyl 11 {'rules': 10, 'model': 8, 'profile': 8, 'rules+model': 10, 'rules+profile': 10}
+Robin_education_Cecilia 12 {'rules': 11, 'model': 0, 'profile': 0, 'rules+model': 11, 'rules+profile': 11}
+Robin_education_Julius 10 {'rules': 4, 'model': 6, 'profile': 8, 'rules+model': 6, 'rules+profile': 8}
+Robin_education_Margarito 21 {'rules': 10, 'model': 5, 'profile': 2, 'rules+model': 12, 'rules+profile': 12}
+Robin_education_Derick 11 {'rules': 5, 'model': 4, 'profile': 5, 'rules+model': 5, 'rules+profile': 6}
+Robin_lodging_Armand 20 {'rules': 15, 'model': 0, 'profile': 0, 'rules+model': 10, 'rules+profile': 15}
+Robin_assembly_Colleen 7 {'rules': 5, 'model': 2, 'profile': 0, 'rules+model': 5, 'rules+profile': 5}
+Robin_public_Cami 11 {'rules': 10, 'model': 6, 'profile': 8, 'rules+model': 10, 'rules+profile': 10}
+Robin_office_Gayle 20 {'rules': 16, 'model': 1, 'profile': 3, 'rules+model': 16, 'rules+profile': 16}
+Robin_office_Lindsay 14 {'rules': 12, 'model': 6, 'profile': 6, 'rules+model': 13, 'rules+profile': 13}
+Robin_office_Donald 20 {'rules': 17, 'model': 10, 'profile': 2, 'rules+model': 17, 'rules+profile': 17}
+Robin_office_Wai 19 {'rules': 12, 'model': 0, 'profile': 0, 'rules+model': 12, 'rules+profile': 12}
+Robin_office_Zelma 10 {'rules': 7, 'model': 5, 'profile': 7, 'rules+model': 7, 'rules+profile': 8}
+Fox_education_Charles 50 {'rules': 13, 'model': 42, 'profile': 0, 'rules+model': 43, 'rules+profile': 13}
+Fox_office_Essie 19 {'rules': 6, 'model': 19, 'profile': 19, 'rules+model': 19, 'rules+profile': 19}
+Fox_education_Rosie 23 {'rules': 6, 'model': 10, 'profile': 8, 'rules+model': 12, 'rules+profile': 10}
+Fox_education_Tonya 23 {'rules': 13, 'model': 11, 'profile': 7, 'rules+model': 17, 'rules+profile': 15}
+Fox_education_Elvira 17 {'rules': 4, 'model': 16, 'profile': 13, 'rules+model': 16, 'rules+profile': 14}
+Fox_education_Leota 24 {'rules': 3, 'model': 12, 'profile': 15, 'rules+model': 12, 'rules+profile': 15}
+Fox_education_Geoffrey 27 {'rules': 18, 'model': 12, 'profile': 13, 'rules+model': 21, 'rules+profile': 22}
+Fox_education_Ashli 19 {'rules': 9, 'model': 0, 'profile': 8, 'rules+model': 9, 'rules+profile': 11}
+Fox_office_Bernard 29 {'rules': 6, 'model': 12, 'profile': 15, 'rules+model': 15, 'rules+profile': 17}
+Fox_lodging_Frances 42 {'rules': 20, 'model': 19, 'profile': 4, 'rules+model': 31, 'rules+profile': 23}
+Fox_office_Alice 24 {'rules': 13, 'model': 21, 'profile': 19, 'rules+model': 21, 'rules+profile': 21}
+Fox_education_Marlana 45 {'rules': 19, 'model': 31, 'profile': 35, 'rules+model': 37, 'rules+profile': 39}
+Fox_education_Melvin 17 {'rules': 5, 'model': 4, 'profile': 4, 'rules+model': 6, 'rules+profile': 6}
+Fox_education_Virgil 26 {'rules': 8, 'model': 19, 'profile': 20, 'rules+model': 19, 'rules+profile': 20}
+Fox_assembly_Johnnie 18 {'rules': 9, 'model': 18, 'profile': 18, 'rules+model': 18, 'rules+profile': 18}
+Fox_education_Claire 16 {'rules': 2, 'model': 5, 'profile': 1, 'rules+model': 5, 'rules+profile': 2}
+Fox_office_Easter 33 {'rules': 7, 'model': 15, 'profile': 20, 'rules+model': 19, 'rules+profile': 23}
+Fox_office_Vicki 21 {'rules': 7, 'model': 16, 'profile': 0, 'rules+model': 16, 'rules+profile': 7}
+Fox_office_Joy 19 {'rules': 5, 'model': 10, 'profile': 0, 'rules+model': 10, 'rules+profile': 5}
+Fox_office_Gaylord 20 {'rules': 3, 'model': 9, 'profile': 0, 'rules+model': 9, 'rules+profile': 3}
+Fox_office_Karima 19 {'rules': 4, 'model': 14, 'profile': 11, 'rules+model': 15, 'rules+profile': 12}
+Rat_office_Adele 7 {'rules': 1, 'model': 0, 'profile': 0, 'rules+model': 1, 'rules+profile': 1}
+Rat_assembly_Gerald 40 {'rules': 40, 'model': 2, 'profile': 2, 'rules+model': 27, 'rules+profile': 40}
+Rat_office_Craig 15 {'rules': 6, 'model': 6, 'profile': 0, 'rules+model': 8, 'rules+profile': 6}
+Rat_office_Lora 18 {'rules': 3, 'model': 7, 'profile': 9, 'rules+model': 7, 'rules+profile': 9}
+Rat_lodging_Lakisha 4 {'rules': 3, 'model': 0, 'profile': 0, 'rules+model': 3, 'rules+profile': 3}
+Rat_public_Julieann 46 {'rules': 46, 'model': 12, 'profile': 17, 'rules+model': 46, 'rules+profile': 46}
+Rat_assembly_Pauline 11 {'rules': 11, 'model': 2, 'profile': 3, 'rules+model': 1, 'rules+profile': 11}
+Rat_office_Randy 40 {'rules': 0, 'model': 35, 'profile': 0, 'rules+model': 35, 'rules+profile': 0}
+Rat_education_Vicky 14 {'rules': 14, 'model': 3, 'profile': 0, 'rules+model': 13, 'rules+profile': 14}
+Rat_assembly_Kelley 33 {'rules': 30, 'model': 27, 'profile': 0, 'rules+model': 24, 'rules+profile': 30}
+Rat_office_Jill 22 {'rules': 2, 'model': 0, 'profile': 3, 'rules+model': 1, 'rules+profile': 5}
+Bear_education_Lewis 18 {'rules': 18, 'model': 0, 'profile': 0, 'rules+model': 1, 'rules+profile': 18}
+Bear_education_Chad 9 {'rules': 1, 'model': 6, 'profile': 1, 'rules+model': 7, 'rules+profile': 2}
+Lamb_education_Emery 17 {'rules': 17, 'model': 0, 'profile': 0, 'rules+model': 17, 'rules+profile': 17}
+Lamb_assembly_Corliss 15 {'rules': 8, 'model': 15, 'profile': 15, 'rules+model': 15, 'rules+profile': 15}
+Lamb_assembly_Ossie 6 {'rules': 4, 'model': 6, 'profile': 6, 'rules+model': 6, 'rules+profile': 6}
+Lamb_assembly_Walter 26 {'rules': 26, 'model': 24, 'profile': 26, 'rules+model': 24, 'rules+profile': 26}
+Lamb_assembly_Louis 11 {'rules': 11, 'model': 1, 'profile': 0, 'rules+model': 11, 'rules+profile': 11}
+Lamb_industrial_Enrique 10 {'rules': 8, 'model': 0, 'profile': 0, 'rules+model': 8, 'rules+profile': 8}
+Lamb_public_Nyla 12 {'rules': 11, 'model': 0, 'profile': 0, 'rules+model': 10, 'rules+profile': 11}
+Lamb_public_Gracie 18 {'rules': 18, 'model': 18, 'profile': 18, 'rules+model': 18, 'rules+profile': 18}
+Lamb_office_Peggy 18 {'rules': 10, 'model': 18, 'profile': 18, 'rules+model': 18, 'rules+profile': 18}
+Lamb_office_Vasiliki 16 {'rules': 8, 'model': 14, 'profile': 0, 'rules+model': 14, 'rules+profile': 8}
+Lamb_office_Caitlin 13 {'rules': 10, 'model': 0, 'profile': 0, 'rules+model': 5, 'rules+profile': 10}
+Lamb_office_Bertha 30 {'rules': 13, 'model': 30, 'profile': 0, 'rules+model': 30, 'rules+profile': 13}
+Lamb_education_Lucas 13 {'rules': 0, 'model': 12, 'profile': 13, 'rules+model': 12, 'rules+profile': 13}
+Lamb_education_Moses 9 {'rules': 3, 'model': 7, 'profile': 8, 'rules+model': 8, 'rules+profile': 8}
+Lamb_education_Darrel 13 {'rules': 13, 'model': 0, 'profile': 0, 'rules+model': 13, 'rules+profile': 13}
+Lamb_education_Antonio 6 {'rules': 5, 'model': 0, 'profile': 0, 'rules+model': 5, 'rules+profile': 5}
+Lamb_education_Hellen 8 {'rules': 7, 'model': 2, 'profile': 4, 'rules+model': 3, 'rules+profile': 7}
+Lamb_education_Junior 9 {'rules': 7, 'model': 0, 'profile': 0, 'rules+model': 7, 'rules+profile': 7}
+Lamb_education_Augustine 11 {'rules': 11, 'model': 11, 'profile': 11, 'rules+model': 11, 'rules+profile': 11}
+Lamb_education_Faith 10 {'rules': 7, 'model': 6, 'profile': 6, 'rules+model': 8, 'rules+profile': 8}
+Lamb_education_Mckenzie 10 {'rules': 10, 'model': 1, 'profile': 0, 'rules+model': 10, 'rules+profile': 10}
+Lamb_education_Rodrigo 14 {'rules': 13, 'model': 5, 'profile': 0, 'rules+model': 14, 'rules+profile': 13}
+Lamb_education_Philomena 8 {'rules': 8, 'model': 0, 'profile': 0, 'rules+model': 8, 'rules+profile': 8}
+Lamb_assembly_Librada 11 {'rules': 11, 'model': 0, 'profile': 0, 'rules+model': 11, 'rules+profile': 11}
+Moose_education_Abbie 17 {'rules': 14, 'model': 11, 'profile': 14, 'rules+model': 15, 'rules+profile': 15}
+Gator_office_Betty 1 {'rules': 1, 'model': 0, 'profile': 0, 'rules+model': 1, 'rules+profile': 1}
+Gator_office_Merle 7 {'rules': 7, 'model': 2, 'profile': 0, 'rules+model': 7, 'rules+profile': 7}
+Bull_education_Roseann 37 {'rules': 23, 'model': 37, 'profile': 36, 'rules+model': 37, 'rules+profile': 36}
+Bull_education_Brenda 28 {'rules': 22, 'model': 26, 'profile': 21, 'rules+model': 22, 'rules+profile': 22}
+Bull_assembly_Nick 31 {'rules': 25, 'model': 30, 'profile': 23, 'rules+model': 29, 'rules+profile': 25}
+Bull_education_Brady 35 {'rules': 24, 'model': 23, 'profile': 20, 'rules+model': 23, 'rules+profile': 25}
+Bull_education_Dakota 30 {'rules': 23, 'model': 21, 'profile': 22, 'rules+model': 22, 'rules+profile': 24}
+Bull_education_Annette 20 {'rules': 19, 'model': 16, 'profile': 6, 'rules+model': 19, 'rules+profile': 19}
+Bull_lodging_Perry 40 {'rules': 36, 'model': 21, 'profile': 17, 'rules+model': 22, 'rules+profile': 36}
+Bull_education_Lydia 28 {'rules': 26, 'model': 15, 'profile': 28, 'rules+model': 26, 'rules+profile': 28}
+Bull_education_Kristal 29 {'rules': 22, 'model': 29, 'profile': 29, 'rules+model': 29, 'rules+profile': 29}
+Bull_services_Juanita 34 {'rules': 22, 'model': 27, 'profile': 25, 'rules+model': 26, 'rules+profile': 27}
+Bull_education_Reynaldo 35 {'rules': 30, 'model': 25, 'profile': 23, 'rules+model': 22, 'rules+profile': 30}
+Bull_education_Reina 50 {'rules': 38, 'model': 29, 'profile': 24, 'rules+model': 26, 'rules+profile': 41}
+Bull_education_Sebastian 48 {'rules': 36, 'model': 32, 'profile': 34, 'rules+model': 28, 'rules+profile': 43}
+Bull_education_Miquel 32 {'rules': 19, 'model': 32, 'profile': 30, 'rules+model': 28, 'rules+profile': 29}
+Bull_education_Carl 31 {'rules': 20, 'model': 31, 'profile': 31, 'rules+model': 31, 'rules+profile': 31}
+Bull_lodging_Lettie 34 {'rules': 16, 'model': 27, 'profile': 16, 'rules+model': 23, 'rules+profile': 18}
+Bull_assembly_Katia 31 {'rules': 26, 'model': 17, 'profile': 13, 'rules+model': 26, 'rules+profile': 27}
+Bull_education_Brain 32 {'rules': 26, 'model': 32, 'profile': 31, 'rules+model': 32, 'rules+profile': 32}
+Bull_education_Brandi 37 {'rules': 24, 'model': 19, 'profile': 25, 'rules+model': 21, 'rules+profile': 29}
+Bull_education_Genie 32 {'rules': 19, 'model': 31, 'profile': 28, 'rules+model': 29, 'rules+profile': 26}
+Bull_assembly_Nathanial 35 {'rules': 28, 'model': 35, 'profile': 35, 'rules+model': 32, 'rules+profile': 35}
+Bull_education_Patrina 48 {'rules': 35, 'model': 25, 'profile': 25, 'rules+model': 27, 'rules+profile': 38}
+Bull_education_Lyn 33 {'rules': 22, 'model': 28, 'profile': 26, 'rules+model': 25, 'rules+profile': 26}
+Bull_education_Kendra 34 {'rules': 22, 'model': 34, 'profile': 34, 'rules+model': 34, 'rules+profile': 29}
+Bull_education_Clarita 40 {'rules': 23, 'model': 38, 'profile': 38, 'rules+model': 38, 'rules+profile': 39}
+Bull_education_Roland 42 {'rules': 22, 'model': 39, 'profile': 39, 'rules+model': 34, 'rules+profile': 35}
+Bull_office_Anne 70 {'rules': 50, 'model': 36, 'profile': 34, 'rules+model': 37, 'rules+profile': 66}
+Bull_lodging_Abby 54 {'rules': 41, 'model': 29, 'profile': 22, 'rules+model': 38, 'rules+profile': 46}
+Bull_lodging_Xavier 23 {'rules': 18, 'model': 6, 'profile': 3, 'rules+model': 17, 'rules+profile': 18}
+Bull_lodging_Jeremiah 30 {'rules': 23, 'model': 29, 'profile': 24, 'rules+model': 24, 'rules+profile': 24}
+Bull_office_Rob 36 {'rules': 32, 'model': 36, 'profile': 36, 'rules+model': 35, 'rules+profile': 36}
+Bull_assembly_Lesa 33 {'rules': 23, 'model': 14, 'profile': 3, 'rules+model': 20, 'rules+profile': 23}
+Bull_assembly_Daryl 90 {'rules': 42, 'model': 62, 'profile': 80, 'rules+model': 72, 'rules+profile': 82}
+Bull_education_Mervin 33 {'rules': 20, 'model': 26, 'profile': 24, 'rules+model': 25, 'rules+profile': 24}
+Bull_education_Bernice 38 {'rules': 28, 'model': 38, 'profile': 38, 'rules+model': 37, 'rules+profile': 38}
+Bull_education_Racheal 32 {'rules': 20, 'model': 32, 'profile': 32, 'rules+model': 32, 'rules+profile': 32}
+Bull_assembly_Gerri 35 {'rules': 26, 'model': 25, 'profile': 24, 'rules+model': 27, 'rules+profile': 27}
+Bull_education_Linnie 33 {'rules': 25, 'model': 31, 'profile': 27, 'rules+model': 27, 'rules+profile': 25}
+Bull_education_Hayley 31 {'rules': 19, 'model': 31, 'profile': 31, 'rules+model': 30, 'rules+profile': 31}
+Bull_services_Jeanmarie 12 {'rules': 11, 'model': 12, 'profile': 12, 'rules+model': 12, 'rules+profile': 12}
+Bull_lodging_Melissa 32 {'rules': 24, 'model': 32, 'profile': 30, 'rules+model': 31, 'rules+profile': 25}
+Bull_office_Yvonne 35 {'rules': 23, 'model': 35, 'profile': 34, 'rules+model': 34, 'rules+profile': 35}
+Bull_education_Gregory 29 {'rules': 17, 'model': 26, 'profile': 22, 'rules+model': 22, 'rules+profile': 21}
+Bull_assembly_Gigi 24 {'rules': 21, 'model': 17, 'profile': 9, 'rules+model': 21, 'rules+profile': 21}
+Bull_office_Ella 23 {'rules': 20, 'model': 23, 'profile': 19, 'rules+model': 23, 'rules+profile': 21}
+Bull_education_Tracey 30 {'rules': 19, 'model': 26, 'profile': 21, 'rules+model': 24, 'rules+profile': 22}
+Bull_education_Joseph 32 {'rules': 23, 'model': 29, 'profile': 28, 'rules+model': 28, 'rules+profile': 29}
+Bull_office_Claudia 36 {'rules': 29, 'model': 29, 'profile': 29, 'rules+model': 29, 'rules+profile': 36}
+Bull_office_Sally 29 {'rules': 26, 'model': 27, 'profile': 29, 'rules+model': 26, 'rules+profile': 29}
+Bull_office_Debbie 42 {'rules': 28, 'model': 35, 'profile': 34, 'rules+model': 32, 'rules+profile': 35}
+Bull_education_Matilda 23 {'rules': 21, 'model': 16, 'profile': 12, 'rules+model': 19, 'rules+profile': 21}
+Bull_education_Stewart 33 {'rules': 24, 'model': 30, 'profile': 30, 'rules+model': 28, 'rules+profile': 29}
+Bobcat_other_Jovita 90 {'rules': 80, 'model': 0, 'profile': 0, 'rules+model': 68, 'rules+profile': 80}
+Bobcat_office_Nikita 41 {'rules': 17, 'model': 20, 'profile': 24, 'rules+model': 22, 'rules+profile': 26}
+Wolf_education_Bobby 24 {'rules': 23, 'model': 18, 'profile': 19, 'rules+model': 23, 'rules+profile': 23}
+Hog_office_Rolando 17 {'rules': 7, 'model': 16, 'profile': 13, 'rules+model': 17, 'rules+profile': 16}
+Hog_office_Nancie 15 {'rules': 1, 'model': 2, 'profile': 4, 'rules+model': 3, 'rules+profile': 5}
+Hog_office_Randi 13 {'rules': 3, 'model': 10, 'profile': 11, 'rules+model': 10, 'rules+profile': 11}
+Hog_services_Marshall 18 {'rules': 17, 'model': 18, 'profile': 0, 'rules+model': 18, 'rules+profile': 17}
+Hog_office_Clemencia 32 {'rules': 28, 'model': 28, 'profile': 27, 'rules+model': 29, 'rules+profile': 28}
+Hog_office_Simon 7 {'rules': 4, 'model': 2, 'profile': 2, 'rules+model': 2, 'rules+profile': 4}
+Hog_parking_Antoinette 23 {'rules': 22, 'model': 2, 'profile': 0, 'rules+model': 6, 'rules+profile': 22}
+Hog_office_Bessie 3 {'rules': 2, 'model': 2, 'profile': 2, 'rules+model': 2, 'rules+profile': 2}
+Hog_assembly_Colette 1 {'rules': 1, 'model': 0, 'profile': 0, 'rules+model': 1, 'rules+profile': 1}
+Hog_industrial_Jay 6 {'rules': 4, 'model': 3, 'profile': 2, 'rules+model': 4, 'rules+profile': 4}
+Hog_office_Vera 7 {'rules': 5, 'model': 4, 'profile': 3, 'rules+model': 5, 'rules+profile': 5}
+Eagle_office_Tia 67 {'rules': 66, 'model': 62, 'profile': 61, 'rules+model': 65, 'rules+profile': 66}
+Eagle_education_Eileen 62 {'rules': 62, 'model': 58, 'profile': 57, 'rules+model': 61, 'rules+profile': 62}
+Eagle_office_Ryan 44 {'rules': 41, 'model': 42, 'profile': 43, 'rules+model': 42, 'rules+profile': 43}
+Eagle_education_Jewell 56 {'rules': 54, 'model': 37, 'profile': 39, 'rules+model': 54, 'rules+profile': 54}
+Eagle_education_Sheena 46 {'rules': 46, 'model': 41, 'profile': 37, 'rules+model': 46, 'rules+profile': 46}
+Eagle_office_Patrice 29 {'rules': 29, 'model': 28, 'profile': 26, 'rules+model': 29, 'rules+profile': 29}
+Eagle_office_Sheree 51 {'rules': 50, 'model': 40, 'profile': 33, 'rules+model': 50, 'rules+profile': 50}
+Eagle_health_Athena 29 {'rules': 29, 'model': 28, 'profile': 21, 'rules+model': 29, 'rules+profile': 29}
+Eagle_office_Isidro 36 {'rules': 36, 'model': 33, 'profile': 24, 'rules+model': 36, 'rules+profile': 36}
+Eagle_health_Vincenza 48 {'rules': 48, 'model': 48, 'profile': 48, 'rules+model': 48, 'rules+profile': 48}
+Eagle_office_Lane 40 {'rules': 40, 'model': 40, 'profile': 40, 'rules+model': 40, 'rules+profile': 40}
+Eagle_food_Kay 34 {'rules': 33, 'model': 28, 'profile': 24, 'rules+model': 33, 'rules+profile': 33}
+Eagle_office_Francis 38 {'rules': 35, 'model': 35, 'profile': 33, 'rules+model': 36, 'rules+profile': 35}
+Eagle_education_Shanna 43 {'rules': 39, 'model': 35, 'profile': 38, 'rules+model': 37, 'rules+profile': 41}
+Eagle_education_Luther 48 {'rules': 42, 'model': 38, 'profile': 36, 'rules+model': 42, 'rules+profile': 42}
+Eagle_education_Samantha 31 {'rules': 18, 'model': 28, 'profile': 27, 'rules+model': 28, 'rules+profile': 29}
+Eagle_office_Chantelle 34 {'rules': 30, 'model': 2, 'profile': 12, 'rules+model': 30, 'rules+profile': 30}
+Eagle_office_Bridgett 42 {'rules': 40, 'model': 37, 'profile': 36, 'rules+model': 40, 'rules+profile': 40}
+Eagle_education_Brooke 72 {'rules': 58, 'model': 55, 'profile': 55, 'rules+model': 70, 'rules+profile': 71}
+Eagle_education_Wesley 48 {'rules': 36, 'model': 27, 'profile': 21, 'rules+model': 35, 'rules+profile': 36}
+Eagle_office_Donovan 39 {'rules': 38, 'model': 37, 'profile': 37, 'rules+model': 38, 'rules+profile': 39}
+Eagle_office_Flossie 57 {'rules': 38, 'model': 34, 'profile': 35, 'rules+model': 39, 'rules+profile': 38}
+Eagle_public_Henry 52 {'rules': 52, 'model': 11, 'profile': 0, 'rules+model': 48, 'rules+profile': 52}
+Eagle_education_Lino 35 {'rules': 32, 'model': 30, 'profile': 17, 'rules+model': 32, 'rules+profile': 32}
+Eagle_public_Pearle 12 {'rules': 12, 'model': 12, 'profile': 11, 'rules+model': 12, 'rules+profile': 12}
+Eagle_office_Damian 71 {'rules': 67, 'model': 65, 'profile': 66, 'rules+model': 67, 'rules+profile': 67}
+Eagle_education_Edith 55 {'rules': 55, 'model': 47, 'profile': 41, 'rules+model': 55, 'rules+profile': 55}
+Eagle_office_Elia 51 {'rules': 51, 'model': 39, 'profile': 39, 'rules+model': 51, 'rules+profile': 51}
+Eagle_public_Alvin 37 {'rules': 37, 'model': 33, 'profile': 31, 'rules+model': 36, 'rules+profile': 37}
+Eagle_education_Peter 41 {'rules': 36, 'model': 35, 'profile': 35, 'rules+model': 37, 'rules+profile': 38}
+Eagle_health_Reuben 6 {'rules': 6, 'model': 5, 'profile': 5, 'rules+model': 6, 'rules+profile': 6}
+Eagle_office_Mandi 65 {'rules': 65, 'model': 64, 'profile': 64, 'rules+model': 65, 'rules+profile': 65}
+Eagle_office_Phyllis 66 {'rules': 66, 'model': 65, 'profile': 65, 'rules+model': 66, 'rules+profile': 66}
+Eagle_health_Margo 7 {'rules': 6, 'model': 7, 'profile': 7, 'rules+model': 7, 'rules+profile': 7}
+Eagle_office_Marisela 64 {'rules': 64, 'model': 62, 'profile': 62, 'rules+model': 64, 'rules+profile': 64}
+Eagle_health_Gregoria 12 {'rules': 8, 'model': 7, 'profile': 5, 'rules+model': 8, 'rules+profile': 8}
+Eagle_office_Amanda 38 {'rules': 37, 'model': 37, 'profile': 22, 'rules+model': 38, 'rules+profile': 37}
+Eagle_lodging_Tressa 47 {'rules': 43, 'model': 33, 'profile': 33, 'rules+model': 42, 'rules+profile': 43}
+Eagle_lodging_Edgardo 39 {'rules': 38, 'model': 22, 'profile': 0, 'rules+model': 37, 'rules+profile': 38}
+Eagle_lodging_Trina 39 {'rules': 39, 'model': 22, 'profile': 4, 'rules+model': 38, 'rules+profile': 39}
+Eagle_lodging_Andy 40 {'rules': 34, 'model': 3, 'profile': 0, 'rules+model': 33, 'rules+profile': 34}
+Eagle_assembly_Herbert 48 {'rules': 46, 'model': 29, 'profile': 31, 'rules+model': 44, 'rules+profile': 46}
+Eagle_assembly_Benny 47 {'rules': 46, 'model': 0, 'profile': 0, 'rules+model': 46, 'rules+profile': 46}
+Eagle_assembly_Josie 36 {'rules': 23, 'model': 30, 'profile': 30, 'rules+model': 32, 'rules+profile': 32}
+Eagle_assembly_Latrina 80 {'rules': 54, 'model': 9, 'profile': 10, 'rules+model': 58, 'rules+profile': 61}
+Eagle_office_Sonya 38 {'rules': 35, 'model': 35, 'profile': 34, 'rules+model': 35, 'rules+profile': 35}
+Cockatoo_religion_Diedre 22 {'rules': 17, 'model': 0, 'profile': 0, 'rules+model': 17, 'rules+profile': 17}
+{
+ "note": "Score the frozen methods on REAL, hand-labelled anomalies: LEAD1.0 (added 8 Dec 2026).",
+ "skipped_buildings": 2,
+ "all": {
+  "buildings": 198,
+  "scored_hours": 1628268,
+  "labelled_hours": 37038,
+  "events": 5746,
+  "rules": {
+   "event_recall": 0.737,
+   "event_recall_by_chance": 0.122,
+   "hour_recall": 0.676,
+   "precision": 0.391,
+   "f1": 0.496,
+   "false_alarm_median_building": 0.0016,
+   "buildings_over_1pct_false_alarms": 49,
+   "event_recall_by_type": {
+    "other": 0.574,
+    "single hour": 0.762,
+    "stuck": 0.995,
+    "zeros": 1.0
+   }
+  },
+  "model": {
+   "event_recall": 0.668,
+   "event_recall_by_chance": 0.147,
+   "hour_recall": 0.33,
+   "precision": 0.077,
+   "f1": 0.124,
+   "false_alarm_median_building": 0.0175,
+   "buildings_over_1pct_false_alarms": 122,
+   "event_recall_by_type": {
+    "other": 0.591,
+    "single hour": 0.781,
+    "stuck": 0.252,
+    "zeros": 0.907
+   }
+  },
+  "profile": {
+   "event_recall": 0.591,
+   "event_recall_by_chance": 0.129,
+   "hour_recall": 0.292,
+   "precision": 0.067,
+   "f1": 0.108,
+   "false_alarm_median_building": 0.0053,
+   "buildings_over_1pct_false_alarms": 90,
+   "event_recall_by_type": {
+    "other": 0.502,
+    "single hour": 0.709,
+    "stuck": 0.152,
+    "zeros": 0.897
+   }
+  },
+  "rules+model": {
+   "event_recall": 0.816,
+   "event_recall_by_chance": 0.187,
+   "hour_recall": 0.687,
+   "precision": 0.146,
+   "f1": 0.241,
+   "false_alarm_median_building": 0.0177,
+   "buildings_over_1pct_false_alarms": 122,
+   "event_recall_by_type": {
+    "other": 0.762,
+    "single hour": 0.882,
+    "stuck": 0.573,
+    "zeros": 1.0
+   }
+  },
+  "rules+profile": {
+   "event_recall": 0.84,
+   "event_recall_by_chance": 0.195,
+   "hour_recall": 0.74,
+   "precision": 0.143,
+   "f1": 0.239,
+   "false_alarm_median_building": 0.0164,
+   "buildings_over_1pct_false_alarms": 114,
+   "event_recall_by_type": {
+    "other": 0.719,
+    "single hour": 0.871,
+    "stuck": 0.995,
+    "zeros": 1.0
+   }
+  },
+  "events_by_type": {
+   "single hour": 2739,
+   "other": 2005,
+   "stuck": 604,
+   "zeros": 398
+  }
+ },
+ "event_recall_difference_ci95": {
+  "rules+model minus rules": [
+   0.046,
+   0.112
+  ],
+  "rules+model minus model": [
+   0.108,
+   0.189
+  ],
+  "model minus rules": [
+   -0.127,
+   -0.012
+  ],
+  "profile minus model": [
+   -0.11,
+   -0.045
+  ],
+  "rules+profile minus rules+model": [
+   -0.003,
+   0.05
+  ]
+ },
+ "our_test_meters_only": {
+  "buildings": 21,
+  "scored_hours": 182650,
+  "labelled_hours": 3600,
+  "events": 550,
+  "rules": {
+   "event_recall": 0.704,
+   "event_recall_by_chance": 0.069,
+   "hour_recall": 0.682,
+   "precision": 0.923,
+   "f1": 0.784,
+   "false_alarm_median_building": 0.0004,
+   "buildings_over_1pct_false_alarms": 1,
+   "event_recall_by_type": {
+    "other": 0.524,
+    "single hour": 0.76,
+    "stuck": 1.0,
+    "zeros": 1.0
+   }
+  },
+  "model": {
+   "event_recall": 0.693,
+   "event_recall_by_chance": 0.176,
+   "hour_recall": 0.296,
+   "precision": 0.039,
+   "f1": 0.07,
+   "false_alarm_median_building": 0.0216,
+   "buildings_over_1pct_false_alarms": 15,
+   "event_recall_by_type": {
+    "other": 0.631,
+    "single hour": 0.797,
+    "stuck": 0.191,
+    "zeros": 1.0
+   }
+  },
+  "profile": {
+   "event_recall": 0.576,
+   "event_recall_by_chance": 0.14,
+   "hour_recall": 0.266,
+   "precision": 0.041,
+   "f1": 0.071,
+   "false_alarm_median_building": 0.0191,
+   "buildings_over_1pct_false_alarms": 11,
+   "event_recall_by_type": {
+    "other": 0.515,
+    "single hour": 0.672,
+    "stuck": 0.064,
+    "zeros": 1.0
+   }
+  },
+  "rules+model": {
+   "event_recall": 0.856,
+   "event_recall_by_chance": 0.191,
+   "hour_recall": 0.751,
+   "precision": 0.107,
+   "f1": 0.187,
+   "false_alarm_median_building": 0.0171,
+   "buildings_over_1pct_false_alarms": 14,
+   "event_recall_by_type": {
+    "other": 0.767,
+    "single hour": 0.911,
+    "stuck": 0.851,
+    "zeros": 1.0
+   }
+  },
+  "rules+profile": {
+   "event_recall": 0.84,
+   "event_recall_by_chance": 0.176,
+   "hour_recall": 0.766,
+   "precision": 0.116,
+   "f1": 0.201,
+   "false_alarm_median_building": 0.0175,
+   "buildings_over_1pct_false_alarms": 11,
+   "event_recall_by_type": {
+    "other": 0.728,
+    "single hour": 0.882,
+    "stuck": 1.0,
+    "zeros": 1.0
+   }
+  },
+  "events_by_type": {
+   "single hour": 271,
+   "other": 206,
+   "stuck": 47,
+   "zeros": 26
+  }
+ }
+}

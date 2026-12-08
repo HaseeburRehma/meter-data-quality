@@ -1,4 +1,4 @@
-# Rules, a learned model, or both? Catching faulty meter readings in 200 real buildings
+# Rules, a learned model, or both? Catching faulty meter readings in real buildings
 
 Haseeb Ur Rehman, December 2026 (revised 8 Dec 2026 after a second review). Code and data steps: see `README.md`. Built with help from an AI coding assistant (Claude).
 
@@ -86,16 +86,47 @@ The same broken meters explain why false alarms are uneven: pooled over all hour
 - **The near-dead screen hides hard cases.** It removed 213 meters using the same "unchanged from the hour before" signal as the stuck rule. On their 2017 data the frozen rules flag a median of 3.6% of hours, and 151 of them are above the 1% limit, so the test set is easier than the full population.
 - One dataset of mostly university and public buildings.
 
-## 8. Takeaway
-For a production data pipeline, rules should stay as the first line of defence, because they are reliable and explainable on shape faults. A check against an expected value is worth adding for level and timing faults that rules cannot express, and a simple weekday-hour profile already captures most of that value; a learned model adds the rest. Published "cleaned" datasets deserve their own quality check before anyone trusts them.
+## 8. Real, hand-labelled anomalies: LEAD1.0
+Injected faults only show what a method does on faults I designed. LEAD1.0 (Gulati & Arjunan, 2022) has people's labels for every hour of 2016 in 200 ASHRAE buildings, all of which are BDG2 meters. `lead_score.py` runs the **frozen settings, with nothing tuned on LEAD**, on 198 of them (2 lack enough 2017 data): 1.63 million hours, of which 2.3% are labelled, in 5,746 anomaly events. Because LEAD labels 2016, the model and the profile are fitted on 2017 and predict 2016, so training and scoring years stay apart.
 
-## 9. Next step
-BDG2's buildings also appear in the LEAD1.0 dataset, which has **hand-labelled anomalies**: 259 of the 260 meters here map to it through `building_id_kaggle`. Scoring the frozen methods on those real labels would replace the injected faults with real ones, and is the most valuable next step (it needs a download).
+Two things about the data had to be handled first. LEAD's reading column matches BDG2's raw file except that unlabelled zeros were blanked, and in 7,217 labelled hours where the meter read 0 the reading column holds 1.0, the label value. So I score BDG2's true readings against LEAD's labels, and only on hours LEAD's annotators saw.
+
+| Real anomalies (198 buildings) | Rules | Model | Profile | Rules + model | Rules + profile |
+|---|---|---|---|---|---|
+| Events caught | 0.74 | 0.67 | 0.59 | **0.82** | **0.84** |
+| … by chance (flags moved one week) | 0.12 | 0.15 | 0.13 | 0.19 | 0.20 |
+| Labelled hours flagged | 0.68 | 0.33 | 0.29 | 0.69 | 0.74 |
+| Precision (flagged hours that are labelled) | **0.39** | 0.08 | 0.07 | 0.15 | 0.14 |
+| False alarms, median building | **0.16%** | 1.75% | 0.53% | 1.77% | 1.64% |
+| Buildings above 1% false alarms | **49** | 122 | 90 | 122 | 114 |
+
+| Events caught, by kind of real anomaly | Share of events | Rules | Model | Rules + model |
+|---|---|---|---|---|
+| Single hour | 48% | 0.76 | 0.78 | 0.88 |
+| Longer, not flat or zero ("other") | 35% | 0.57 | 0.59 | 0.76 |
+| Stuck (flat for 3+ hours) | 11% | 0.99 | 0.25 | 0.57 |
+| Zero runs | 7% | 1.00 | 0.91 | 1.00 |
+
+What carries over from the injected test, and what doesn't:
+- **The pattern holds.** Rules catch flat and zero runs almost perfectly and the model barely does; on the longer anomalies that are neither, the combination does clearly better than either alone (0.76 against 0.57 and 0.59). Combining raises events caught by +0.05 to +0.11 over rules alone (95% interval, resampling buildings).
+- **The gain is smaller and costs more.** It came with ten times the false alarms: the model's thresholds, tuned to flag 1% of normal hours, flag 1.75% on the median real building, and precision falls from 0.39 to 0.15. Part of the extra catch is chance, since the combination flags many more hours (chance level 0.19 against 0.12).
+- **On real data the rules are the best single method:** more events caught than the model (+0.01 to +0.13), far higher precision, and the fewest buildings over the false-alarm limit.
+- **The combined method's 12-hour stuck rule hurts here:** real stuck runs are often shorter, so it catches 0.57 of them against 0.99 for the 6-hour rule. Rules + profile, which kept the 6-hour rule, does as well as rules + model overall (difference −0.003 to +0.05).
+- **The profile again gets most of the model's value** at a third of its false alarms (events caught −0.05 to −0.11 against the model).
+- On the 21 of our 200 test meters that LEAD labels, the picture is the same (rules 0.70, rules + model 0.86, rules precision 0.92).
+
+Caveats: LEAD's labels are one team's judgement, and unlabelled hours can still hold faults, which makes precision look worse than it is. The model here is trained on 2017 rather than 2016, the reverse of the main study. The methods are still not compared at equal false-alarm rates.
+
+## 9. Takeaway
+For a production data pipeline, rules should stay as the first line of defence: on real, hand-labelled anomalies they are the best single method, with by far the highest precision. A check against an expected value is worth adding for level and timing faults that rules cannot express, and a simple weekday-hour profile already captures most of that value. But its thresholds must be set on real data from the target buildings: tuned on injected faults, they flagged far too many normal hours in practice. Published "cleaned" datasets, and labelled ones, deserve their own quality check before anyone trusts them.
+
+## 10. Next steps
+Tune the model's thresholds on part of LEAD and test on the rest, compare methods at equal false-alarm rates, and add a ramp-shaped drift and a window-only time-shift test to the injected set.
 
 ## Design choices and why
 | Choice | Why | What the review found |
 |---|---|---|
-| Inject faults with known positions | The published cleaned file is not an answer key | Necessary; real labels (LEAD1.0) are the next step |
+| Inject faults with known positions | The published cleaned file is not an answer key | Necessary, and now checked against real labels (LEAD1.0): the pattern holds, the gain is smaller |
 | Five fault types, two each per meter | Covers shape, level and timing faults | Equal weights over a chosen menu; spikes too easy; drift only as a step |
 | Tune on 60 meters, freeze, test once on 200 | Prevents tuning on the test set | Sound; re-tuning with the stricter score chose nearly the same settings |
 | False-alarm limit on the median building | A pooled limit was impossible because of broken meters | Sound as a target, but methods differ in how many buildings break it |
@@ -105,4 +136,4 @@ BDG2's buildings also appear in the LEAD1.0 dataset, which has **hand-labelled a
 | Paired bootstrap over buildings | Buildings are the independent units | Sound; fault draws are not resampled |
 
 ## Review notes (8 Dec 2026)
-A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1, the grouped limitations and the next step in section 9. The frozen settings and the main test result are unchanged.
+A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8) followed the same day. The frozen settings and the main test result are unchanged.
