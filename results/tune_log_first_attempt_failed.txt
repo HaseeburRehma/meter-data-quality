@@ -1,0 +1,9 @@
+eligible meters 983; tuning 60; test 200
+Traceback (most recent call last):
+  File "run.py", line 151, in <module>
+    main()
+    ~~~~^^
+  File "run.py", line 125, in main
+    frozen[method] = {"rules": b[1], "model": b[2], "tuning_summary": b[3]}
+                               ~^^^
+TypeError: 'NoneType' object is not subscriptable

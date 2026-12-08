@@ -1,0 +1,94 @@
+{
+ "summary": {
+  "rules": {
+   "false_alarm_rate_clean": 0.047023481367459846,
+   "false_alarm_median_building": 0.0006294324316310116,
+   "precision": 0.3312770632417971,
+   "spike_event_recall": 0.99,
+   "spike_hour_recall": 0.99,
+   "stuck_event_recall": 1.0,
+   "stuck_hour_recall": 1.0,
+   "zeros_event_recall": 1.0,
+   "zeros_hour_recall": 1.0,
+   "drift_event_recall": 0.1875,
+   "drift_hour_recall": 0.05280204294545398,
+   "shift_event_recall": 0.165,
+   "shift_hour_recall": 0.049735516638216265,
+   "mean_event_recall": 0.6685000000000001
+  },
+  "model": {
+   "false_alarm_rate_clean": 0.05330099635635929,
+   "false_alarm_median_building": 0.0063105396549531885,
+   "precision": 0.4254314633727912,
+   "spike_event_recall": 0.97,
+   "spike_hour_recall": 0.97,
+   "stuck_event_recall": 0.3425,
+   "stuck_hour_recall": 0.15333417053874168,
+   "zeros_event_recall": 0.81,
+   "zeros_hour_recall": 0.6909176915799432,
+   "drift_event_recall": 0.68,
+   "drift_hour_recall": 0.3621089674716993,
+   "shift_event_recall": 0.4725,
+   "shift_hour_recall": 0.11281111040863206,
+   "mean_event_recall": 0.655
+  },
+  "hybrid": {
+   "false_alarm_rate_clean": 0.06370640439483358,
+   "false_alarm_median_building": 0.007089776797889148,
+   "precision": 0.4136181685951977,
+   "spike_event_recall": 1.0,
+   "spike_hour_recall": 1.0,
+   "stuck_event_recall": 1.0,
+   "stuck_hour_recall": 1.0,
+   "zeros_event_recall": 1.0,
+   "zeros_hour_recall": 1.0,
+   "drift_event_recall": 0.7025,
+   "drift_hour_recall": 0.28975724451503404,
+   "shift_event_recall": 0.52,
+   "shift_hour_recall": 0.12309540367958526,
+   "mean_event_recall": 0.8445
+  }
+ },
+ "ci_event_recall_diff": {
+  "spike:model-rules": [
+   -0.04250000000000009,
+   0.0025000000000000577
+  ],
+  "spike:hybrid-rules": [
+   0.0024999999999999467,
+   0.020000000000000018
+  ],
+  "stuck:model-rules": [
+   -0.71,
+   -0.6025
+  ],
+  "stuck:hybrid-rules": [
+   0.0,
+   0.0
+  ],
+  "zeros:model-rules": [
+   -0.23750000000000004,
+   -0.14249999999999996
+  ],
+  "zeros:hybrid-rules": [
+   0.0,
+   0.0
+  ],
+  "drift:model-rules": [
+   0.435,
+   0.5525
+  ],
+  "drift:hybrid-rules": [
+   0.4625,
+   0.5725
+  ],
+  "shift:model-rules": [
+   0.24000000000000002,
+   0.375
+  ],
+  "shift:hybrid-rules": [
+   0.2975,
+   0.41256249999999967
+  ]
+ }
+}

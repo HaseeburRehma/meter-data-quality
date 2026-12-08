@@ -1,0 +1,6 @@
+.venv/
+data/*
+!data/SHA256SUMS
+__pycache__/
+.DS_Store
+.pytest_cache/

@@ -1,0 +1,104 @@
+# When should rules give way to a learned model? Meter-data quality on 200 real building meters
+
+Hand-written data-quality rules, a learned weather-and-calendar model, and the two combined are compared on hourly electricity meters from the Building Data Genome 2 (BDG2). Each method has to find faulty readings without raising too many false alarms.
+
+**Status:** done (first version, 8 Dec 2026). The code was written with an AI coding assistant (Claude); see "How this was built".
+
+## Question
+Production data pipelines need checks that catch broken meter readings before they reach forecasts, bills or dashboards. Rules are cheap and explainable, while learned models can see faults that break the usual pattern. **Which faults does each one catch, and does combining them pay off?**
+
+## Data
+- **BDG2** (github.com/buds-lab/building-data-genome-project-2): hourly electricity for 1,578 meters, 2016–2017. The `raw` and `cleaned` files were downloaded on 8 Dec 2026; checksums are in `data/SHA256SUMS`, and the data itself is not in this repo.
+  - Cite: Miller et al., *Scientific Data* 7, 368 (2020). Check the repository's licence before reusing the data.
+- **Weather:** BDG2's site weather file (air and dew-point temperature).
+- **What BDG2's "cleaned" file changed:** compared with `raw`, it only removed the 1,159,758 readings that were exactly zero. Spikes and stuck values were left in, so the raw-vs-cleaned difference can't serve as a fair answer key (a "value == 0" rule would score perfectly). **Faults were therefore injected, so the truth is known.**
+
+## Method
+1. **Meters:**
+   - Keep meters with at least 95% of hours present in both years and weather data for their site.
+   - Drop near-dead meters, judged on 2016 only: more than 10% of hours unchanged from the hour before.
+   - 770 meters remain (213 were dropped as near-dead).
+   - Shuffled with a fixed seed into **60 tuning** and **200 test** meters, with no overlap.
+2. **Faults injected into 2017**, two of each type per meter:
+   - spike (+4–8 standard deviations, 1 h)
+   - stuck value (12–72 h)
+   - zero run (6–48 h)
+   - drift (×1.3–1.6 or ×0.55–0.75 for 1–3 weeks)
+   - time shift (profile moved 3–6 h, for 3–7 days)
+3. **Rules:**
+   - negative values
+   - zero runs
+   - stuck values (unchanged for N hours)
+   - spikes: a jump away from both neighbouring hours, larger than k times the meter's typical hour-to-hour change that week
+4. **Model:**
+   - Gradient boosting on hour, weekday, season and temperature, trained on **2016 only**.
+   - The residual spread comes from out-of-fold predictions.
+   - Flags on a large single-hour residual, or a large 24-hour average residual.
+5. **Rules + model:** a reading is flagged if either one flags it.
+6. **Fair comparison:**
+   - On the tuning meters, each method gets its most useful setting, judged as the highest share of faults caught, from a fixed grid.
+   - The limit: on the median building, **at most 1% of normal (un-injected) hours flagged**.
+   - Those settings were saved (`results/frozen_params.json`, checksum in the audit log) and then applied **once** to the test meters.
+7. **Scores:**
+   - Share of fault events caught (at least one flagged hour within ±1 h of the event).
+   - Share of fault hours flagged, precision, and false alarms on the normal data.
+   - 95% intervals for differences by resampling buildings.
+8. **Real data, no injection:** the saved rules were run on BDG2's published cleaned data, and random flagged stretches were inspected by eye.
+
+## Results (test set: 200 buildings, settings frozen beforehand)
+
+![Share of faults caught per fault type](results/event_recall.png)
+
+| | Rules | Model | Rules + model |
+|---|---|---|---|
+| Spikes caught | 0.99 | 0.97 | **1.00** |
+| Stuck values caught | **1.00** | 0.34 | **1.00** |
+| Zero runs caught | **1.00** | 0.81 | **1.00** |
+| Drift caught | 0.19 | 0.68 | **0.70** |
+| Time shifts caught | 0.17 | 0.47 | **0.52** |
+| **Mean over 5 fault types** | 0.67 | 0.66 | **0.84** |
+| False alarms, median building | 0.1% | 0.6% | 0.7% |
+| Precision on faulty data | 0.33 | 0.43 | 0.41 |
+
+95% intervals (resampling buildings) for the gain of rules + model over rules alone: drift +0.46 to +0.57, time shift +0.30 to +0.41, spikes +0.00 to +0.02. The model alone is clearly worse than rules on stuck values (−0.71 to −0.60) and zero runs (−0.24 to −0.14). Full table: `results/summary.md`.
+
+**What this means:**
+- Rules and the model fail in opposite places. Rules are perfect on faults that have a fixed shape (flat line, zeros, single jump) and nearly blind to faults that keep a normal-looking shape but the wrong level or timing. The model is the reverse: a stuck value that sits near the expected level looks "normal" to it.
+- Using both is the clear winner: it keeps the rules' 100% on shape faults and adds most of the model's gain on drift and time shifts, at a median false-alarm rate still under 1%.
+- Time shifts stay hard for every method (about half caught, and only 12% of shifted hours flagged). A dedicated check, such as comparing each day's profile with the day before, would be the next step.
+
+**False alarms are uneven.** Pooled over all hours, the normal 2017 data has 4.7% (rules), 5.3% (model) and 6.4% (both) of hours flagged, far above the median building. The cause is a small set of meters that really are broken in 2017: 17 of the 200 test meters have more than 10% of hours flagged by the rules, led by meters at the "Lamb" site that sit at almost exactly zero for most of the year. Those "false alarms" are largely true faults the evaluation can't count as such.
+
+## Real data, no injection
+The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 2016–2017):
+- 2.3% of hours flagged (105,939 of 4.54 million), in 228 of 260 meters.
+- **Stuck values:** 100,339 hours in 84 meters. The worst cases are dead meters: `Lamb_office_Gerardo` reads about zero for 6,383 hours in a row from 7 Mar 2017, `Lamb_education_Hubert` for 5,663 hours from 10 May 2017. They remain in the cleaned file because it only removed readings that were exactly zero (`results/real_stuck_examples.png`).
+- **Spikes:** 5,600 single hours in 223 meters. Of 12 random flags inspected by eye (`results/real_flags_sample.png`), about 3 look like real glitches, about 4 look like false alarms on recurring peaks or very variable loads, and about 5 are unclear. So the spike rule needs a per-meter check of recurring peaks before it is used on its own.
+
+## Limitations
+- **Synthetic faults.** The injected faults follow simple shapes. Real faults are messier, so the recall numbers are an upper guide, not a promise.
+- **"Normal" data is not clean.** False alarms are measured on real 2017 data, which contains real faults (see above), so false-alarm rates are overstated for some meters.
+- **Tuning saw the fault lengths.** The combined method chose a 12-hour stuck rule, which equals the shortest injected stuck fault. Real stuck runs shorter than 12 hours would be missed.
+- **Grid edge.** The model's chosen point threshold (5) is the lowest value in the grid; a lower value might have done better.
+- **One dataset, one year.** BDG2 is mostly university and public buildings in North America and Europe; results may differ elsewhere.
+
+## Audit
+- Settings were chosen on the 60 tuning meters only and saved to `results/frozen_params.json` before the test run. SHA-256: `4483c3f6d0de00da1cacb3f794d4165ca0445cb5180d5f589103faa3fe5814a8` (a copy is in `results/frozen_params.locked.json`).
+- The test script checks that the test meters are the ones listed in that file, then runs once. The tuning scores of each chosen setting are stored in `frozen_params.json` (`tuning_summary`); `results/test_log.txt` is the test run. `results/tune_log_first_attempt_failed.txt` keeps the first tuning attempt, which found no setting within the false-alarm limit and led to the near-dead-meter screen and the median-building limit.
+- Random seeds are fixed (meter split 42, faults 1 for tuning and 2 for test).
+
+## How this was built
+Haseeb Ur Rehman designed the question and owns the project. The code and the first draft of this write-up were produced with an AI coding assistant (Claude, Anthropic). Every number above comes from the scripts in this repository and can be reproduced with the commands below.
+
+## How to run
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# download the four BDG2 files into data/ (see data/SHA256SUMS for the names)
+.venv/bin/python -m pytest -q          # 3 tests (about 20 s)
+.venv/bin/python run.py tune           # picks and saves settings (tuning meters only)
+.venv/bin/python run.py test           # applies saved settings once to the test meters (about 6 min)
+.venv/bin/python make_report.py        # results/summary.md + chart
+.venv/bin/python real_check.py         # rules on the published cleaned data
+```
+
+Licence: MIT for the code (see `LICENSE`). The BDG2 data keeps its own licence.
