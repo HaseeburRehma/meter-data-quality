@@ -122,21 +122,31 @@ def _runs(mask):
 
 def rule_flags(y, sd, p):
     """Hand-written rules. p: dict with zero_min, stuck_min, spike_k."""
+    r = rule_reasons(y, sd, p)
+    return r["negative"] | r["zero_run"] | r["stuck"] | r["spike"]
+
+
+def rule_reasons(y, sd, p):
+    """The same rules, one mask per rule, so a flag can say which check fired."""
     n = len(y)
-    flag = np.zeros(n, bool)
     v = ~np.isnan(y)
+    out = {}
     # negative readings
-    flag |= v & (y < 0)
+    out["negative"] = v & (y < 0)
     # zero runs
+    flag = np.zeros(n, bool)
     for s, e in zip(*_runs(v & (y == 0))):
         if e - s >= p["zero_min"]:
             flag[s:e] = True
+    out["zero_run"] = flag
+    flag = np.zeros(n, bool)
     # stuck values: unchanged (within 0.1% of the meter's sd) for stuck_min hours, value > 0
     same = np.zeros(n, bool)
     same[1:] = v[1:] & v[:-1] & (np.abs(np.diff(y)) <= 1e-3 * sd) & (y[1:] > 0)
     for s, e in zip(*_runs(same)):
         if e - s + 1 >= p["stuck_min"]:
             flag[max(0, s - 1):e] = True
+    out["stuck"] = flag
     # spikes: a jump away from both neighbours (same direction), each jump larger than
     # spike_k times the robust spread of hour-to-hour changes over the surrounding week
     d = np.full(n, np.nan)
@@ -146,8 +156,8 @@ def rule_flags(y, sd, p):
     up, down = d, np.r_[-d[1:], np.nan]          # y[t]-y[t-1], y[t]-y[t+1]
     with np.errstate(invalid="ignore"):
         jump = (np.sign(up) == np.sign(down)) & (np.minimum(np.abs(up), np.abs(down)) > p["spike_k"] * spread)
-    flag |= jump & v
-    return flag
+    out["spike"] = jump & v
+    return out
 
 
 def calendar_features(index, weather):
@@ -213,3 +223,16 @@ def score_meter(flag, truth, events, flag_clean, valid_clean):
         out[f"{k}_hours"] = int(hrs.sum())
         out[f"{k}_hours_hit"] = int((flag & hrs).sum())
     return out
+
+
+def expected_from_prepared(d):
+    """The model's expected value and residual scale for a prepared meter, recovered exactly from the cache:
+    z = (y - expected) / scale on both the clean and the faulty series, so the hours an injection changed give
+    scale = (y_fault - y_clean) / (z_fault - z_clean), and then expected = y_clean - z_clean * scale."""
+    dz = d["z_fault"] - d["z_clean"]
+    ok = ~np.isnan(dz) & (np.abs(dz) > 1e-6)
+    scale = float(np.median((d["y_fault"][ok] - d["y_clean"][ok]) / dz[ok]))
+    pred = d["y_clean"] - d["z_clean"] * scale
+    gap = np.isnan(pred) & ~np.isnan(d["y_fault"])  # hours missing in the clean series but present after injection
+    pred[gap] = (d["y_fault"] - d["z_fault"] * scale)[gap]
+    return pred, scale

@@ -1,0 +1,101 @@
+{
+ "note": "Plain-words flag report (added 8 Dec 2026). The main frozen result is not changed.",
+ "settings": {
+  "rules": {
+   "zero_min": 1,
+   "stuck_min": 12,
+   "spike_k": 8
+  },
+  "model": {
+   "k_point": 5,
+   "k_window": 6
+  }
+ },
+ "share_of_caught_faults_where_each_check_fired": {
+  "spike": {
+   "caught": 376,
+   "negative": 0.0,
+   "zero_run": 0.0,
+   "stuck": 0.0,
+   "spike": 0.989,
+   "far_from_expected_hour": 0.968,
+   "far_from_expected_day": 0.0
+  },
+  "stuck": {
+   "caught": 384,
+   "negative": 0.0,
+   "zero_run": 0.0,
+   "stuck": 1.0,
+   "spike": 0.036,
+   "far_from_expected_hour": 0.292,
+   "far_from_expected_day": 0.034
+  },
+  "zeros": {
+   "caught": 380,
+   "negative": 0.0,
+   "zero_run": 1.0,
+   "stuck": 0.0,
+   "spike": 0.034,
+   "far_from_expected_hour": 0.792,
+   "far_from_expected_day": 0.45
+  },
+  "drift": {
+   "caught": 249,
+   "negative": 0.0,
+   "zero_run": 0.0,
+   "stuck": 0.0,
+   "spike": 0.04,
+   "far_from_expected_hour": 1.0,
+   "far_from_expected_day": 0.426
+  },
+  "shift": {
+   "caught": 187,
+   "negative": 0.0,
+   "zero_run": 0.0,
+   "stuck": 0.037,
+   "spike": 0.235,
+   "far_from_expected_hour": 0.914,
+   "far_from_expected_day": 0.053
+  }
+ },
+ "share_of_false_alarm_hours_by_check": {
+  "negative": 0.0,
+  "zero_run": 0.0,
+  "stuck": 0.706,
+  "spike": 0.02,
+  "far_from_expected_hour": 0.531,
+  "far_from_expected_day": 0.353
+ },
+ "buildings_with_no_flag_in_2017": 15,
+ "median_flagged_share_real_2017": 0.0071,
+ "real_2017_spike_hours": 2184,
+ "real_2017_spike_hours_on_clock_change_nights": 27,
+ "buildings_with_a_spike_on_a_clock_change_night": 27,
+ "clock_change_spikes_by_night": {
+  "2017-03-12": 0,
+  "2017-11-05": 27,
+  "2017-03-26": 0,
+  "2017-10-29": 0
+ },
+ "clock_change_spikes_expected_by_chance": 5.0,
+ "example_reports": {
+  "most_flags": {
+   "building": "Lamb_education_Hubert",
+   "flagged_share": 0.851,
+   "stretches": 39,
+   "first_stretch": "Tue 03 Jan 2017, 10:00\u201311:00: At 10:00 the reading was 48.4 kWh where about 22.7 kWh was expected for that hour, weekday, season and weather."
+  },
+  "typical_median": {
+   "building": "Eagle_education_Norah",
+   "flagged_share": 0.0071,
+   "stretches": 10,
+   "first_stretch": "Tue 31 Jan 2017, 14:00\u201315:00: At 14:00 the reading was 335.0 kWh where about 485.1 kWh was expected for that hour, weekday, season and weather."
+  },
+  "fewest_flags_with_any": {
+   "building": "Hog_office_Gustavo",
+   "flagged_share": 0.0001,
+   "stretches": 1,
+   "first_stretch": "Sun 05 Nov 2017, 02:00\u201303:00: At 02:00 the reading was 1,080.9 kWh, against 547.1 kWh in the hours either side. This was the night US clocks went back: if the building is there, two hours of use were probably logged as one."
+  }
+ }
+}

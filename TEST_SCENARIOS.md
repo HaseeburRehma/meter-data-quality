@@ -56,3 +56,6 @@ After the fixes: 6 of 6 tests pass. `make_report`, `real_check`, `rescore`, `dat
 ## 4. Not covered here
 - **A facility manager reading the flags** (is a flag understood and acted on?) needs real people and has not been done.
 - **Load and security testing** do not apply. These are offline scripts on public data: no server, no logins, no personal data.
+
+## 5. Later the same day
+`explain.py` and `fault_tests.py` were added with four more unit tests (the per-rule masks add up to the old flags, the cached expected value is recovered exactly, a ramp ends at the step's level, a report names its check): 10 of 10 pass. The per-rule split was checked against the previous `rule_flags` on all 800 test series (identical), and `make_report`, `real_check`, `rescore` and `review_checks` were re-run: every earlier result file is unchanged.

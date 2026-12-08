@@ -84,3 +84,46 @@ def test_rules_survive_odd_meters():
     assert mdq.rule_flags(np.zeros(200), 0.0, p).all()             # all zeros
     y = np.r_[np.full(100, 50.0), -np.ones(10), np.full(90, 50.0)]
     assert mdq.rule_flags(y, 10.0, p)[100:110].all()               # negative readings
+
+
+def test_rule_reasons_add_up_to_rule_flags():
+    y = series()
+    sd = float(np.std(y))
+    yf, _, _ = mdq.inject(y, sd, np.random.default_rng(5))
+    yf[50] = -3
+    r = mdq.rule_reasons(yf, sd, RP)
+    assert (mdq.rule_flags(yf, sd, RP) == (r["negative"] | r["zero_run"] | r["stuck"] | r["spike"])).all()
+    assert r["negative"][50] and r["negative"].sum() == 1
+
+
+def test_expected_value_is_recovered_from_the_cache():
+    y = series(24 * 60)
+    pred, scale = y + np.random.default_rng(2).normal(0, 3, len(y)), 4.0
+    yf = y.copy(); yf[300] += 40; yf[10] = np.nan; y = y.copy(); y[20] = np.nan
+    zc, zwc = mdq.model_scores(y, pred, scale)
+    zf, zwf = mdq.model_scores(yf, pred, scale)
+    p, s = mdq.expected_from_prepared(dict(y_clean=y, y_fault=yf, z_clean=zc, z_fault=zf))
+    assert abs(s - scale) < 1e-9 and np.allclose(p[~np.isnan(y)], pred[~np.isnan(y)])
+
+
+def test_ramp_drift_starts_normal_and_ends_at_the_step_level():
+    import fault_tests as F
+    y = series()
+    step, ramp, evs, finals = F.drift_pair(y, np.random.default_rng(4))
+    for e, f in zip(evs, finals):
+        a, b = e.start, e.start + e.length - 1
+        assert np.isclose(ramp[b], step[b]) and np.isclose(step[a], y[a] * f)
+        assert abs(ramp[a] / y[a] - 1) < abs(f - 1) / 100   # the first hour is barely changed
+
+
+def test_flag_report_names_the_check_in_plain_words():
+    import explain as X
+    y = series(24 * 60)
+    y[200:230] = y[199]
+    pred = series(24 * 60)
+    z = (y - pred) / 2.0
+    r = X.reasons(y, float(np.std(y)), z, np.zeros_like(z), RP, dict(k_point=1e9, k_window=1e9))
+    st = X.stretches(r, y, pred)
+    assert len(st) == 1 and st[0]["main"] == "stuck" and "without changing" in st[0]["text"]
+    page = X.building_page("test 1", y, pred, r, st)
+    assert "frozen reading" in page and "What to check first" in page

@@ -141,6 +141,15 @@ LEAD1.0 (Gulati & Arjunan, 2022; github.com/samy101/lead-dataset, `data/lead1.0-
 - On real faults a weekday-hour profile is as good as the learned model at every rate.
 - So the injected test overstated the case for combining. Full discussion: [REPORT.md](REPORT.md), section 9.
 
+## Flags in plain words, ramp drift and a window-only time-shift test (8 Dec 2026)
+Full write-up: [REPORT.md](REPORT.md), section 10. The frozen settings and results above are unchanged.
+
+- **Every flag names its check** (`explain.py`, `results/explain.json`). The rules now return one mask per rule; the combined flags are identical on all 800 test series. With the frozen rules + model, the one-hour model check catches nearly all caught drift (100%) and time shifts (91%); the 24-hour window fires on fewer (43% and 5%). On real 2017 readings, 71% of flagged hours come from the frozen-reading rule.
+- **A one-page report per building** for a facility manager, in plain words: hours flagged, which check, each long stretch in one sentence, and what to check first. Examples in [`results/flag_reports/`](results/flag_reports/): the building with the most flags (a dead meter, 85% of hours), a typical one (0.7%) and one with a single flag. These are examples from public data; no one has checked the flags on site.
+- **Clock changes show up as spikes.** 27 of the 2,184 spike hours in 2017 fall at night on 5 November, when US clocks went back (two hours logged as one), against about 5 expected by chance on all four clock-change nights. The report says so when a spike falls on such a night.
+- **Ramp-shaped drift** (`fault_tests.py`, `results/fault_tests.json`): the same 400 drifts as a step and as a ramp to the same final level. Rules + model catch 0.59 of steps and 0.48 of ramps (−0.15 to −0.08); caught ramps are flagged a median of halfway through, when the level is about 20% off.
+- **Time shifts, window check alone** (400 shifts, each window tuned alone on the tuning meters): the 24-hour average of error *size* catches 0.18 at the 1% limit against 0.07 for signed errors (+0.08 to +0.15), and 0.30 against 0.15 at 5%. It helps, but the one-hour check still does most of the work.
+
 ## Real data, no injection
 The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 2016–2017):
 - 2.3% of hours flagged (105,939 of 4.54 million), in 228 of 260 meters.
@@ -148,7 +157,7 @@ The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 
 - **Spikes:** 5,600 single hours in 223 meters (per-rule split and the longest stuck runs: `results/data_checks.json`). Of 12 random flags inspected by eye (`results/real_flags_sample.png`), about 3 look like real glitches, about 4 look like false alarms on recurring peaks or very variable loads, and about 5 are unclear. So the spike rule needs a per-meter check of recurring peaks before it is used on its own.
 
 ## Limitations
-- **Synthetic faults.** The injected faults follow simple shapes. Real faults are messier, so the recall numbers are an upper guide, not a promise.
+- **Synthetic faults.** The injected faults follow simple shapes (drift is a step in the main test; a ramp is caught less often). Real faults are messier, so the recall numbers are an upper guide, not a promise.
 - **"Normal" data is not clean.** False alarms are measured on real 2017 data, which contains real faults (see above), so false-alarm rates are overstated for some meters.
 - **Tuning saw the fault lengths.** The combined method chose a 12-hour stuck rule, which equals the shortest injected stuck fault. Real stuck runs shorter than 12 hours would be missed.
 - **Grid edges.** Every rule setting chosen (zero run 1 h, stuck 6 h, spike 8) and the model's point threshold (5) are the lowest values in their grids; lower values might have done better.
@@ -178,7 +187,7 @@ curl -L -o data/weather.csv             $B/weather/weather.csv
 curl -L -o data/metadata.csv            $B/metadata/metadata.csv
 mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubusercontent.com/samy101/lead-dataset/main/data/lead1.0-small.zip && (cd data/lead && unzip lead1.0-small.zip)
 (cd data && shasum -a 256 -c SHA256SUMS)
-.venv/bin/python -m pytest -q          # 6 tests (about 10–30 s)
+.venv/bin/python -m pytest -q          # 10 tests (about 20–40 s)
 .venv/bin/python run.py tune           # picks and saves settings (tuning meters only; a few minutes)
 .venv/bin/python run.py test           # applies saved settings once to the test meters (about 6 min)
 .venv/bin/python make_report.py        # results/summary.md + chart
@@ -190,6 +199,8 @@ mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubu
 .venv/bin/python lead_score.py         # frozen settings on LEAD1.0's hand-labelled anomalies (about 5 min)
 .venv/bin/python lead_tune.py          # tune on half of LEAD, test on the rest; and by site group (about 15 min)
 .venv/bin/python equal_fa.py           # every method at six false-alarm limits, injected and real faults (about 15 min)
+.venv/bin/python explain.py            # which check fired; one-page plain-words reports (results/flag_reports/; seconds)
+.venv/bin/python fault_tests.py        # ramp drift vs step; time shifts seen by a 24-hour window alone (seconds)
 ```
 
 The scripts run from any folder. `TEST_SCENARIOS.md` records a full fresh-clone run (every result reproduced byte for byte), missing-data and wrong-argument cases, and odd meters.

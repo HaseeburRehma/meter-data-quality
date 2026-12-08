@@ -68,7 +68,7 @@ The same broken meters explain why false alarms are uneven: pooled over all hour
 **Of the fault injection**
 - The injected faults follow simple shapes; real faults are messier, so the numbers are a guide rather than a promise.
 - **Spikes are easy.** The median injected spike is 5 times the rules' threshold and 2.5 times the model's, so near-perfect spike scores say little about small spikes.
-- **"Drift" is a step.** The level changes at once and stays changed. A slow ramp, which is what sensor drift usually looks like, would be harder to catch; it is not tested.
+- **"Drift" is a step** in the main test. A slow ramp, which is what sensor drift usually looks like, is caught less often (section 10).
 - **The mean weighs five chosen fault types equally.** A different menu, or weights by how common each fault is in practice, would change the means.
 - **Faulty hours are 11.6% of the test data**, far more than in a real pipeline, so precision would be much lower in practice.
 - The combined method's frozen stuck rule (12 hours) matches the shortest injected stuck fault, so tuning partly learned the injection design (re-tuning on the stricter score chose 6 hours).
@@ -143,23 +143,58 @@ Two questions remained after section 8: do the methods do better when their thre
 
 So the injected test overstated the case for combining, because it rewarded catching faults the rules can't see at all. On real data, most anomalies are ones a well-tuned rule set catches, and an expected-value check pays off only for teams that can review more than about one flagged hour in a hundred.
 
-## 10. Takeaway
+## 10. Added 8 Dec 2026: flags in plain words, ramp drift, and a window-only time-shift test
+**Which check fired, and a one-page report per building** (`explain.py`, `results/explain.json`, `results/flag_reports/`). A flag helps only if the person who gets it knows why it was raised and what to check. The rules were split into one mask per rule (the combined flags are unchanged, checked on all 800 test series), so every flag now names its check. With the frozen rules + model settings, on the 200 test meters (new flags only):
+
+| Caught faults: share where each check fired | Frozen reading | Run of zeros | One-hour spike | Far from expected, one hour | Far from expected, 24 h |
+|---|---|---|---|---|---|
+| Spikes (376 caught) | 0 | 0 | 0.99 | 0.97 | 0 |
+| Stuck values (384) | 1.00 | 0 | 0.04 | 0.29 | 0.03 |
+| Zero runs (380) | 0 | 1.00 | 0.03 | 0.79 | 0.45 |
+| Drift (249) | 0 | 0 | 0.04 | 1.00 | 0.43 |
+| Time shifts (187) | 0.04 | 0 | 0.24 | 0.91 | 0.05 |
+
+The one-hour check, not the 24-hour window, catches nearly all the drift and time shifts. On the real 2017 readings, 71% of flagged hours come from the frozen-reading rule, and many of those are real dead meters rather than false alarms.
+
+For a facility manager, each building gets a one-page report from its real 2017 readings: hours flagged, which check raised them, every long flagged stretch in one sentence ("The reading stayed at about 476.0 kWh for 35 hours without changing, where about 515 kWh an hour was expected"), and what to check first. Three examples are in `results/flag_reports/`: the building with the most flags (`Lamb_education_Hubert`, 85% of hours, a meter reading about 0.005 kWh from May to the end of the year although it passed the 2016-only screen), a typical one (`Eagle_education_Norah`, 0.7%, two frozen stretches of 13 and 35 hours) and one with a single flag. In 2017, 15 of the 200 test buildings have no flag and the median building has 0.71% of hours flagged.
+
+Writing the sentences found a pattern the scores had hidden. That single flag (`Hog_office_Gustavo`) is 02:00 on 5 November 2017, the night US clocks went back, where an hour reads about twice its neighbours: two hours of use logged as one. Across the 200 buildings, 27 of the 2,184 spike hours fall on that night (27 buildings), against about 5 expected by chance on all four clock-change nights together; none fall on the spring or European change nights. The report now says so when a spike falls on such a night. A pipeline should handle clock changes before the spike rule runs.
+
+**Ramp-shaped drift** (`fault_tests.py`, `results/fault_tests.json`). The same 400 drifts were injected into the 200 test meters twice, at the same places and to the same final level: once as a step, once as a ramp from the normal level. With the frozen settings (new flags only):
+
+| Drift caught | Rules | Model | Rules + model |
+|---|---|---|---|
+| Step | 0.05 | 0.60 | 0.59 |
+| Ramp | 0.03 | 0.49 | 0.48 |
+
+Ramps are caught less often (rules + model: −0.15 to −0.08), and the ones caught are flagged a median of halfway through the ramp, when the level is already about 20% off. A slow drift needs a check over weeks, not hours.
+
+**Time shifts, seen only by a 24-hour window.** Section 5 could not test the size-of-error window fairly, because the one-hour check did the work. Here only time shifts (400) are injected and each window is tuned alone on the tuning meters:
+
+| Time shifts caught, window only | Limit 0.5% | 1% | 2% | 5% |
+|---|---|---|---|---|
+| 24-h average of signed errors | 0.05 | 0.07 | 0.11 | 0.15 |
+| 24-h average of error size | 0.12 | 0.18 | 0.24 | 0.30 |
+
+Averaging the size of the errors does see time shifts that the signed average misses (+0.08 to +0.15 at the 1% limit), as the review expected. But a window alone still catches few: the combined method's one-hour check catches about half. (The test buildings flagged fewer clean hours than the tuning buildings, 0.3% at the 1% limit, so the limits were not reached.) A check designed for timing, such as comparing each day's profile with the day before, remains the next step for time shifts.
+
+## 11. Takeaway
 For a production data pipeline, rules should stay as the first line of defence: on real, hand-labelled anomalies they are the best single method, with by far the highest precision, and at low false-alarm rates nothing beats them. Their thresholds are worth setting on real labels, which made them noticeably more sensitive. If the team can review more flags, about 1% of hours or more, adding a check against an expected value catches 5–10 percentage points more anomalies, and on real data a simple weekday-hour profile does that as well as a learned model. Thresholds must be set on real data from similar buildings, and checked on new sites. Published "cleaned" datasets, and labelled ones, deserve their own quality check before anyone trusts them.
 
-## 11. Next steps
-A ramp-shaped drift and a window-only time-shift test for the injected set; and the full LEAD1.0 release (1,000+ buildings), if it becomes available, to test across many more sites.
+## 12. Next steps
+Handle clock changes before the rules run; a check over weeks for slow drift and a day-to-day profile check for time shifts; facility managers reading the one-page reports (whether a flag is understood and acted on needs real people, and has not been done); repeating the injection over several seeds; and the full LEAD1.0 release (1,000+ buildings), if it becomes available.
 
 ## Design choices and why
 | Choice | Why | What the review found |
 |---|---|---|
 | Inject faults with known positions | The published cleaned file is not an answer key | Necessary, but it overstated the case for combining: on real labels, at low false-alarm rates, rules alone are as good |
-| Five fault types, two each per meter | Covers shape, level and timing faults | Equal weights over a chosen menu; spikes too easy; drift only as a step |
+| Five fault types, two each per meter | Covers shape, level and timing faults | Equal weights over a chosen menu; spikes too easy; drift only as a step (a ramp, tested in section 10, is caught less often) |
 | Tune on 60 meters, freeze, test once on 200 | Prevents tuning on the test set | Sound; re-tuning with the stricter score chose nearly the same settings |
 | False-alarm limit on the median building | A pooled limit was impossible because of broken meters | One limit hides the trade-off; curves at six limits (section 9) show it |
 | Score "new flags only" as well | Long faults can be caught by chance flags | Necessary; it changes rules-on-drift from 19% to 3% |
 | Gradient boosting with weather | Learns usage patterns without hand rules | A weekday-hour profile gets about three-quarters of its drift detection |
-| 24-hour window of signed errors | Catches level changes that single hours miss | Cannot see time shifts; the size-of-error version needs a fair test |
+| 24-hour window of signed errors | Catches level changes that single hours miss | Cannot see time shifts; the size-of-error version sees more of them when tested alone (section 10), but the one-hour check does most of the work |
 | Paired bootstrap over buildings | Buildings are the independent units | Sound; fault draws are not resampled |
 
 ## Review notes (8 Dec 2026)
-A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8), tuning on LEAD and the equal-false-alarm comparison (`lead_tune.py`, `equal_fa.py`, section 9) followed the same day. The frozen settings and the main test result are unchanged.
+A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8), tuning on LEAD and the equal-false-alarm comparison (`lead_tune.py`, `equal_fa.py`, section 9) followed the same day, then the plain-words flag report, the ramp drift and the window-only time-shift test (`explain.py`, `fault_tests.py`, section 10). The frozen settings and the main test result are unchanged.
