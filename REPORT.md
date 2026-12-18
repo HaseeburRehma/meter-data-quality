@@ -1,6 +1,6 @@
 # Rules, a learned model, or both? Catching faulty meter readings in real buildings
 
-Haseeb Ur Rehman, December 2026 (revised 8 Dec 2026 after a second review). Code and data steps: see `README.md`. Built with help from an AI coding assistant (Claude).
+Haseeb Ur Rehman, December 2026 (revised 8 Dec 2026 after a second review; section 11 added 18 Dec 2026). Code and data steps: see `README.md`. Built with help from an AI coding assistant (Claude).
 
 ## 1. Why this matters
 Energy forecasts, bills and building dashboards are only as good as the meter data they receive. Most data pipelines check that data with hand-written rules: no negative values, no long runs of zeros, no frozen readings. Rules are cheap and easy to explain, but they only find faults someone thought of in advance. A learned model of "normal" consumption can find faults that break the usual pattern, but it costs more and is harder to explain. This study asks a practical question: **for each kind of fault, which approach catches it, and is it worth running both?**
@@ -178,10 +178,33 @@ Ramps are caught less often (rules + model: −0.15 to −0.08), and the ones ca
 
 Averaging the size of the errors does see time shifts that the signed average misses (+0.08 to +0.15 at the 1% limit), as the review expected. But a window alone still catches few: the combined method's one-hour check catches about half. (The test buildings flagged fewer clean hours than the tuning buildings, 0.3% at the 1% limit, so the limits were not reached.) A check designed for timing, such as comparing each day's profile with the day before, remains the next step for time shifts.
 
-## 11. Takeaway
-For a production data pipeline, rules should stay as the first line of defence: on real, hand-labelled anomalies they are the best single method, with by far the highest precision, and at low false-alarm rates nothing beats them. Their thresholds are worth setting on real labels, which made them noticeably more sensitive. If the team can review more flags, about 1% of hours or more, adding a check against an expected value catches 5–10 percentage points more anomalies, and on real data a simple weekday-hour profile does that as well as a learned model. Thresholds must be set on real data from similar buildings, and checked on new sites. Published "cleaned" datasets, and labelled ones, deserve their own quality check before anyone trusts them.
+## 11. Added 18 Dec 2026: models that learn from the real labels
+Every method so far is a rule or a forecast with a threshold; none learns what an anomaly looks like. With LEAD's hourly labels, a model can learn from some buildings and be tested on others (`learned_detectors.py`, `results/learned_detectors.json`).
 
-## 12. Next steps
+**Set-up.** A classifier (gradient-boosted trees) gives each hour a probability of being anomalous, from 18 scale-free inputs computed per building: the reading relative to the meter's spread and to its weekly median, changes to the neighbouring hours, how long the value has been unchanged or zero, 24-hour spread and mean, missing hours nearby, the earlier model and profile scores, hour and weekday. It learns only from the 102 tuning buildings' labels. Its threshold is chosen on out-of-fold probabilities, so no tuning building is scored by a model that saw its labels, with the usual objective (most events caught, median building at most 1% false alarms) and at the six limits of section 9. Model settings were fixed by hand before any run. Also tested: the classifier combined with the rules, and an isolation forest per building, which uses no labels (only its threshold is tuned). Several inputs look up to 12 hours ahead, so this is an after-the-fact check, like the 24-hour window.
+
+| Real anomalies, 96 test buildings, limit 1% | Events caught | Precision | False alarms, median building |
+|---|---|---|---|
+| Rules (tuned on LEAD) | 0.81 | 0.23 | 0.80% |
+| Rules + model (tuned on LEAD) | 0.88 | 0.13 | 1.27% |
+| Isolation forest | 0.86 | 0.42 | 0.87% |
+| Classifier | 0.91 | 0.30 | 1.08% |
+| Classifier + rules | 0.94 | 0.25 | 1.34% |
+
+![Labelled events caught against false alarms](results/learned_detectors.png)
+
+**Same sites: the classifier wins at every false-alarm rate.** At the 1% limit the classifier catches more events than the rules (+0.05 to +0.14, 95% interval, resampling buildings), and classifier + rules more than rules + model (+0.03 to +0.08), with higher precision than either. At 0.1% false alarms the classifier catches 0.79 of events against 0.71 for the rules, at precision 0.53 against 0.37 (curve points, no interval). Section 9 found that at low false-alarm rates nothing beat the rules; a model that learns from labels does.
+
+**New sites: not reliable.** Tuned on one group of whole sites and tested on the other, the result depends on the direction. In one, the classifier is no better than the rules (−0.04 to +0.01) and classifier + rules only slightly better (+0.01 to +0.04), level with rules + model. In the other, the classifier is clearly better (+0.10 to +0.19). Labels from buildings like the ones being watched matter.
+
+**What it learned.** Shuffling one input at a time on the test buildings, the run of unchanged readings matters most by far (average precision falls from 0.68 to 0.25), followed by the changes to the neighbouring hours; the forecast-based scores add little. Much of the gain is therefore a better-set, better-combined version of what the rules already check, fitted to how LEAD's annotators mark anomalies. A pipeline with other fault types, or other labelling habits, would need its own labels.
+
+**Isolation forest.** Without any labels it reaches the highest precision at low rates (0.78 at 0.1%), but there it catches fewer events than the rules (0.68 against 0.71); from about 0.4% false alarms on it catches more. It is the option when no labels exist.
+
+## 12. Takeaway
+For a production data pipeline, rules should stay as the first line of defence: on real, hand-labelled anomalies they are the best of the hand-set methods, with the highest precision among them, and at low false-alarm rates no hand-set method beats them. Their thresholds are worth setting on real labels, which made them noticeably more sensitive. If the team can review more flags, about 1% of hours or more, adding a check against an expected value catches 5–10 percentage points more anomalies, and on real data a simple weekday-hour profile does that as well as a learned model. Thresholds must be set on real data from similar buildings, and checked on new sites. Where real labels exist for similar buildings, a classifier trained on them catches more at every false-alarm rate, mostly by learning the frozen-reading pattern better than a fixed rule (section 11); on new sites its gain is not reliable, so it complements the rules rather than replacing them. Published "cleaned" datasets, and labelled ones, deserve their own quality check before anyone trusts them.
+
+## 13. Next steps
 Handle clock changes before the rules run; a check over weeks for slow drift and a day-to-day profile check for time shifts; facility managers reading the one-page reports (whether a flag is understood and acted on needs real people, and has not been done); repeating the injection over several seeds; and the full LEAD1.0 release (1,000+ buildings), if it becomes available.
 
 ## Design choices and why
@@ -195,6 +218,7 @@ Handle clock changes before the rules run; a check over weeks for slow drift and
 | Gradient boosting with weather | Learns usage patterns without hand rules | A weekday-hour profile gets about three-quarters of its drift detection |
 | 24-hour window of signed errors | Catches level changes that single hours miss | Cannot see time shifts; the size-of-error version sees more of them when tested alone (section 10), but the one-hour check does most of the work |
 | Paired bootstrap over buildings | Buildings are the independent units | Sound; fault draws are not resampled |
+| Classifier trained on LEAD labels (section 11) | Rules and forecasts never learn what an anomaly looks like | Wins on new buildings of the same sites at every false-alarm rate; on new sites only in one of two directions |
 
 ## Review notes (8 Dec 2026)
-A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8), tuning on LEAD and the equal-false-alarm comparison (`lead_tune.py`, `equal_fa.py`, section 9) followed the same day, then the plain-words flag report, the ramp drift and the window-only time-shift test (`explain.py`, `fault_tests.py`, section 10). The frozen settings and the main test result are unchanged.
+A second review led to `extension.py` (section 5), `review_checks.py` (spike sizes, prevalence, raw zeros, the near-dead screen; `results/review_checks.json`), the reframing in section 1 and the grouped limitations. The real-label test on LEAD1.0 (`lead_score.py`, section 8), tuning on LEAD and the equal-false-alarm comparison (`lead_tune.py`, `equal_fa.py`, section 9) followed the same day, then the plain-words flag report, the ramp drift and the window-only time-shift test (`explain.py`, `fault_tests.py`, section 10). The learned detectors (`learned_detectors.py`, section 11) were added on 18 Dec 2026. The frozen settings and the main test result are unchanged.

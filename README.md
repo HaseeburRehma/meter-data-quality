@@ -150,6 +150,29 @@ Full write-up: [REPORT.md](REPORT.md), section 10. The frozen settings and resul
 - **Ramp-shaped drift** (`fault_tests.py`, `results/fault_tests.json`): the same 400 drifts as a step and as a ramp to the same final level. Rules + model catch 0.59 of steps and 0.48 of ramps (−0.15 to −0.08); caught ramps are flagged a median of halfway through, when the level is about 20% off.
 - **Time shifts, window check alone** (400 shifts, each window tuned alone on the tuning meters): the 24-hour average of error *size* catches 0.18 at the 1% limit against 0.07 for signed errors (+0.08 to +0.15), and 0.30 against 0.15 at 5%. It helps, but the one-hour check still does most of the work.
 
+## Models that learn from the real labels (18 Dec 2026)
+`learned_detectors.py` (about 10 min; `results/learned_detectors.json`, `results/learned_detectors.png`). Earlier results don't change. Every method above is a rule or a forecast with a threshold; here two models learn what an anomaly looks like:
+- **Classifier:** gradient-boosted trees give each hour a probability of being anomalous. The 18 inputs are scale-free and computed per building from its own readings: the reading over the meter's spread and over its weekly median, changes to the hours before and after, how long the value has been unchanged or zero, 24-hour spread and mean, missing hours nearby, the earlier model and profile scores, hour and weekday. It is trained only on the LEAD labels of the 102 tuning buildings. Its threshold is chosen on out-of-fold probabilities (4 groups of buildings, each scored by a model that never saw it), with the usual objective. Model settings were fixed by hand before any run.
+- **Classifier + rules:** flagged if either flags.
+- **Isolation forest:** unsupervised, one per building, no labels used; only its threshold is tuned.
+- Several inputs look up to 12 hours ahead, so like the 24-hour window this is an after-the-fact check, not a real-time alarm.
+
+| Real anomalies, 96 test buildings, limit 1% | Events caught | Precision | False alarms, median building |
+|---|---|---|---|
+| Rules (tuned on LEAD) | 0.81 | 0.23 | 0.80% |
+| Rules + model (tuned on LEAD) | 0.88 | 0.13 | 1.27% |
+| Isolation forest | 0.86 | 0.42 | 0.87% |
+| **Classifier** | **0.91** | 0.30 | 1.08% |
+| **Classifier + rules** | **0.94** | 0.25 | 1.34% |
+
+![Labelled events caught against false alarms, learned detectors](results/learned_detectors.png)
+
+- **On new buildings from the same sites, the classifier beats the rules at every false-alarm rate.** At the 1% limit: classifier minus rules +0.05 to +0.14, classifier + rules minus rules + model +0.03 to +0.08 (95%, resampling buildings). At 0.1% false alarms it catches 0.79 of events against 0.71 for the rules, with precision 0.53 against 0.37 (point values from the curve; no interval at that limit). This overturns section 9's finding that nothing beats the rules at low false-alarm rates.
+- **On new sites the gain is not reliable.** Tuned on one group of whole sites and tested on the other: in one direction the classifier is no better than the rules (−0.04 to +0.01) and classifier + rules only slightly better (+0.01 to +0.04, tied with rules + model); in the other direction the classifier is clearly better (+0.10 to +0.19). It needs labels from buildings like the ones it will watch.
+- **It mostly learned the frozen-reading pattern.** Shuffling one input at a time on the test buildings, "hours unchanged" costs by far the most (average precision 0.68 → 0.25), then the change to the hour before and after. The earlier model's scores add little. So much of its gain is a better-set and better-combined version of what the rules check, learned from how LEAD's annotators label.
+- **The isolation forest needs no labels and has the highest precision** at low rates (0.78 at 0.1%), but catches fewer events there than the rules (0.68 vs 0.71); from about 0.4% on it catches more.
+- The test buildings slightly exceed the 1% limit for the classifier (1.08%) and classifier + rules (1.34%), as the earlier methods did; the curve compares them at equal false-alarm rates.
+
 ## Real data, no injection
 The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 2016–2017):
 - 2.3% of hours flagged (105,939 of 4.54 million), in 228 of 260 meters.
@@ -166,6 +189,7 @@ The frozen rules on BDG2's published **cleaned** data (all 260 selected meters, 
 - **One injection draw.** Each split has one random set of faults (2 per type per meter), only upward spikes, and 16 stuck and 16 shift events in the test set happened to change no value. The intervals resample buildings, not fault draws; repeating over several injection seeds would be the next check.
 - **Freeze evidence.** The settings were saved before the test run (file times 01:56 vs 02:02 on 8 Dec 2026) and `run.py test` now refuses to run if their checksum changed, but the repository's history starts after both, so the order itself rests on file times.
 - **Eye inspection is subjective.** The 12 judgements are saved in `results/real_flags_labels.json`.
+- **Learning from LEAD's labels learns its annotators' habits.** The classifier copies how LEAD's annotators marked anomalies (mostly frozen readings); a pipeline with other fault types or other labelling rules would need its own labels.
 - **One dataset, one year.** BDG2 is mostly university and public buildings in North America and Europe; results may differ elsewhere.
 
 ## Audit
@@ -187,7 +211,7 @@ curl -L -o data/weather.csv             $B/weather/weather.csv
 curl -L -o data/metadata.csv            $B/metadata/metadata.csv
 mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubusercontent.com/samy101/lead-dataset/main/data/lead1.0-small.zip && (cd data/lead && unzip lead1.0-small.zip)
 (cd data && shasum -a 256 -c SHA256SUMS)
-.venv/bin/python -m pytest -q          # 10 tests (about 20–40 s)
+.venv/bin/python -m pytest -q          # 14 tests (about 20–40 s)
 .venv/bin/python run.py tune           # picks and saves settings (tuning meters only; a few minutes)
 .venv/bin/python run.py test           # applies saved settings once to the test meters (about 6 min)
 .venv/bin/python make_report.py        # results/summary.md + chart
@@ -201,6 +225,7 @@ mkdir -p data/lead && curl -L -o data/lead/lead1.0-small.zip https://raw.githubu
 .venv/bin/python equal_fa.py           # every method at six false-alarm limits, injected and real faults (about 15 min)
 .venv/bin/python explain.py            # which check fired; one-page plain-words reports (results/flag_reports/; seconds)
 .venv/bin/python fault_tests.py        # ramp drift vs step; time shifts seen by a 24-hour window alone (seconds)
+.venv/bin/python learned_detectors.py  # classifier trained on LEAD labels, isolation forest (about 10 min)
 ```
 
 The scripts run from any folder. `TEST_SCENARIOS.md` records a full fresh-clone run (every result reproduced byte for byte), missing-data and wrong-argument cases, and odd meters.
