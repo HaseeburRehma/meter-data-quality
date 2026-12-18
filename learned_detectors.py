@@ -187,6 +187,9 @@ def run_split(tune_d, test_d, X_by_meter, label, ladder=False):
               "classifier+rules": table_for(bt, "clf", True, THRESHOLDS["clf"]),
               "isolation_forest": table_for(bt, "iforest", False, THRESHOLDS["iforest"])}
     key = {"classifier": "clf", "classifier+rules": "clf", "isolation_forest": "iforest"}
+    if ladder:  # rules alone at every limit, tuned the same way, so every limit gets a paired interval
+        tables["rules_at_each_limit"] = table_for(bt, "clf", True, [np.inf])
+        key["rules_at_each_limit"] = "clf"
     budgets = BUDGETS if ladder else [BUDGET]
     for name, table in tables.items():
         res["methods"][name] = []
@@ -196,7 +199,7 @@ def run_split(tune_d, test_d, X_by_meter, label, ladder=False):
                 res["methods"][name].append({"limit": bud, "setting": None})
                 continue
             test, hb[(name, bud)] = evaluate_score(bs, key[name], t[2], t[3])
-            res["methods"][name].append({"limit": bud, "setting": {"rules": t[2], "threshold": round(t[3], 3)},
+            res["methods"][name].append({"limit": bud, "setting": {"rules": t[2], "threshold": round(t[3], 3) if np.isfinite(t[3]) else None},
                                          "tuning_caught": round(t[0], 3),
                                          "tuning_false_alarm_median_building": round(t[1], 4), "test": test})
             print(label, name, bud, t[2], round(t[3], 3), test, flush=True)
@@ -212,6 +215,24 @@ def run_split(tune_d, test_d, X_by_meter, label, ladder=False):
     res["test_event_recall_difference_ci95_at_1pct"] = {
         f"{a} minus {b}": boot_diff(hb[(a, BUDGET)], hb[(b, BUDGET)], ev_b, rng)
         for a, b in pairs if (a, BUDGET) in hb and (b, BUDGET) in hb}
+    if ladder:
+        r = "rules_at_each_limit"
+        res["test_event_recall_difference_ci95_by_limit"] = {
+            f"{a} minus rules at {bud:.2%}": boot_diff(hb[(a, bud)], hb[(r, bud)], ev_b, rng)
+            for bud in budgets for a in ("classifier", "classifier+rules", "isolation_forest")
+            if (a, bud) in hb and (r, bud) in hb}
+        # The 1% limit lets the classifier exceed the rules' false alarms on the test buildings. Here it may not:
+        # the classifier at the highest limit whose test false alarms are no higher than the rules' at 1%.
+        fa_rules = res["methods"]["rules"][0]["test"]["false_alarm_median_building"]
+        ok = [p for p in res["methods"]["classifier"]
+              if p.get("test") and p["test"]["false_alarm_median_building"] <= fa_rules]
+        if ok:
+            p = max(ok, key=lambda p: p["limit"])
+            res["classifier_with_no_more_false_alarms_than_rules_at_1pct"] = {
+                "classifier_limit": p["limit"], "classifier_false_alarms": p["test"]["false_alarm_median_building"],
+                "rules_false_alarms": fa_rules, "classifier_event_recall": p["test"]["event_recall"],
+                "rules_event_recall": res["methods"]["rules"][0]["test"]["event_recall"],
+                "difference_ci95": boot_diff(hb[("classifier", p["limit"])], hb[("rules", BUDGET)], ev_b, rng)}
     return res, model
 
 
@@ -241,7 +262,8 @@ def chart(main, eq):
     names = {"rules": "Rules", "rules+model": "Rules + model", "classifier": "Classifier (learned from labels)",
              "classifier+rules": "Classifier + rules", "isolation_forest": "Isolation forest"}
     for k in ["rules", "rules+model"]:
-        pts = [(p["test"]["false_alarm_median_building"], p["test"]["event_recall"]) for p in eq[k] if p.get("test")]
+        src = main["rules_at_each_limit"] if k == "rules" else eq[k]
+        pts = [(p["test"]["false_alarm_median_building"], p["test"]["event_recall"]) for p in src if p.get("test")]
         ax.plot(*zip(*pts), color=style[k][0], marker=style[k][1], ms=5, lw=2, label=names[k])
     for k in ["classifier", "classifier+rules", "isolation_forest"]:
         pts = [(p["test"]["false_alarm_median_building"], p["test"]["event_recall"]) for p in main[k] if p.get("test")]
@@ -258,7 +280,7 @@ def chart(main, eq):
     fig.tight_layout()
     fig.savefig("results/learned_detectors.png", dpi=160)
     plt.rcParams["svg.hashsalt"] = "learned-detectors"
-    fig.savefig("results/learned_detectors.svg")
+    fig.savefig("results/learned_detectors.svg", metadata={"Date": None})
 
 
 def main():
@@ -281,6 +303,9 @@ def main():
                             "tune_B_test_A": run_split(groups[1], groups[0], X_by_meter, "B->A")[0]}
     eq = json.load(open("results/equal_fa.json"))["lead"]["methods"]
     out["equal_fa_rules_from"] = "results/equal_fa.json (same split and tuning rule)"
+    out["rules_ladder_matches_equal_fa"] = all(
+        a["test"]["event_recall"] == b["test"]["event_recall"]
+        for a, b in zip(main_res["methods"]["rules_at_each_limit"], eq["rules"]) if a.get("test") and b.get("test"))
     chart(main_res["methods"], eq)
     json.dump(out, open("results/learned_detectors.json", "w"), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != "split_by_site"}, indent=1)[:4000])
